@@ -15,6 +15,17 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'is.admin' => \App\Http\Middleware\IsAdmin::class,
         ]);
+
+        // Disable CSRF for load testing
+        $middleware->validateCsrfTokens(except: [
+            '/login',
+            '/register',
+            '/topup',
+            '/transfer',
+            '/transfer/find-user',
+            '/payment',
+            '/profile',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
