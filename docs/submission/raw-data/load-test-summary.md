@@ -194,3 +194,34 @@ Authenticated routes juga menunjukkan performa baik di low load (5-10 VU) dengan
 3. Consider connection pooling untuk database
 4. Test dengan lebih banyak concurrent users untuk menentukan breaking point
 5. Enable CSRF kembali setelah load testing selesai
+
+## Retest Setelah Optimasi - 25 VU, 90 detik
+
+Tanggal retest: 22 November 2026
+Lingkungan resmi: aplikasi Laravel melalui ngrok `https://strife-wistful-frosting.ngrok-free.dev`, Apache JMeter, 25 thread, 90 detik.
+
+| Endpoint | Request | Mean (ms) | Median (ms) | P95 (ms) | Max (ms) | Success |
+|----------|---------|-----------|-------------|----------|----------|---------|
+| Login POST `/login` | 479 | 283.07 | 184 | 507 | 5.291 | 100% HTTP 200 |
+| `/dashboard` | 474 | 124.14 | 107 | 213 | 484 | 100% |
+| `/history` | 463 | 129.89 | 116 | 202 | 449 | 100% |
+| `/payment` | 468 | 130.20 | 115 | 231 | 463 | 100% |
+| `/profile` | 462 | 113.44 | 99 | 205 | 584 | 100% |
+| `/topup` | 471 | 121.46 | 103 | 237 | 1.107 | 100% |
+| `/transfer` | 469 | 115.40 | 103 | 184 | 617 | 100% |
+
+Metrik gabungan top-level: 3.286 request, rata-rata 145.84 ms, median 112 ms, P95 257 ms, maksimum 5.291 ms, throughput 36.51 req/s. Semua 4.388 status HTTP pada seluruh hasil CSV adalah 200/302. Hasil JMeter assertion `89.08%` dipengaruhi assertion login yang mengharapkan 302 tanpa mempertimbangkan redirect yang sudah diikuti menjadi 200; endpoint terautentikasi lainnya menerima 200.
+
+Perbandingan dengan hasil baseline lokal lama:
+
+| Metrik | Baseline lama | Retest resmi ngrok | Perubahan |
+|--------|----------------|--------------------|-----------|
+| Mean seluruh rute terautentikasi | 125.94 ms | 145.84 ms | Lebih lambat 15.80% |
+| `/dashboard` mean | 154.07 ms | 124.14 ms | Lebih cepat 19.44% |
+| `/dashboard` max | 4.094 ms | 484 ms | Lebih cepat 88.18% |
+| HTTP 200/302 | 99.74% success | 100% HTTP 200/302 | Naik 0.26 poin persentase |
+
+Berkas mentah dan ringkasan:
+- `load-test-auth-retest-ngrok-25vu-90s.jtl`
+- `load-test-auth-retest-ngrok-25vu-90s-summary.json`
+- `jmeter-retest-ngrok-25vu-90s-report/`

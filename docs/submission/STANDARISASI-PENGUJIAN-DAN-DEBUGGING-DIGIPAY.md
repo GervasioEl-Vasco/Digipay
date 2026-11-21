@@ -72,8 +72,8 @@ Berdasarkan workshop penyusunan matriks kualitas (4 langkah), modul utama **Tran
 | **Performance Efficiency** | *Time Behavior* | Latency / Average Response Time server | Rata-rata $< 2000\text{ ms}$ (Target optimal $< 500\text{ ms}$) | Publik: 5,80–6,47 ms<br>Auth 25 VU: 125,94 ms | **PASS** |
 | **Performance Efficiency** | *Capacity & Throughput* | Kemampuan menangani concurrent user dan throughput | Throughput $> 20\text{ req/s}$, tanpa error pada beban puncak | Publik 50 VU: 36,38 req/s<br>Auth 25 VU: ~107 req/s | **PASS** |
 | **Reliability** | *Availability & Fault Tolerance* | Persentase *success rate* dan ketiadaan fatal server crash | *Success Rate* $\ge 99,00\%$ (Error $\le 1\%$) | Publik: 100% (Error 0%)<br>Auth: 99,59%–99,79% | **PASS** |
-| **Usability** | *Accessibility & Learnability* | Skor Google Lighthouse Performance & Best Practices | Skor Lighthouse $\ge 85$ | Landing: 91 \| Login: 92<br>TBT: 0 ms | **PASS** |
-| **Usability** | *User Interface Responsiveness* | Largest Contentful Paint (LCP) & Cumulative Layout Shift (CLS) | $\text{LCP} \le 2500\text{ ms}$<br>$\text{CLS} \le 0,1$ | $\text{LCP}: 2.654 - 2.809\text{ ms}$<br>$\text{CLS}: 0,00013 - 0,00258$ | **NEED IMPROVEMENT (LCP)** |
+| **Usability** | *Accessibility & Learnability* | Skor Google Lighthouse Performance & Best Practices | Skor Lighthouse $\ge 85$ | Retest Landing: 96 \| Login: 97<br>TBT: 0 ms | **PASS** |
+| **Usability** | *User Interface Responsiveness* | Largest Contentful Paint (LCP) & Cumulative Layout Shift (CLS) | $\text{LCP} \le 2500\text{ ms}$<br>$\text{CLS} \le 0,1$ | Retest $\text{LCP}: 2.135 - 2.138\text{ ms}$<br>$\text{CLS}: 0$ | **PASS** |
 | **Functional Suitability** | *Functional Correctness* | Persentase keberhasilan rute transaksi terautentikasi | 100% rute authenticated merespons status 200 OK | Status 200 OK pada 6 rute utama setelah login | **PASS** |
 | **Security** | *Authenticity & Session Integrity* | Validasi proteksi session dan isolasi kredensial | Pemisahan cookie session per VU tanpa *cross-session leak* | Cookie manager JMeter terisolasi per thread | **PASS** |
 
@@ -151,9 +151,9 @@ Sebelum menerapkan optimasi permanen pada sistem DigiPay, dilakukan evaluasi ber
 ## 4. KESIMPULAN & STATUS AKHIR UAT DIGIPAY
 Pengujian kualitas perangkat lunak DigiPay berbasis standar ISO/IEC 25010, tata kelola ISO/IEC/IEEE 29119, dan validasi ahli dengan Apache JMeter serta Google Lighthouse menyimpulkan:
 1. **Endpoint Publik:** Berkinerja luar biasa dengan efisiensi waktu 5,80–6,47 ms, throughput 36,38 req/s, dan 0% error (*Sangat Baik / Valid*).
-2. **Endpoint Terautentikasi:** Memenuhi ambang batas utama kelulusan ISO 25010 (rata-rata $< 2000\text{ ms}$, success rate $> 99,5\%$), dengan catatan optimasi query dan session management untuk mengeliminasi spike latensi pada beban tinggi.
-3. **Antarmuka (Lighthouse):** Memiliki stabilitas visual tinggi (TBT 0 ms, CLS mendekati 0), dengan catatan optimasi LCP ($2.654 - 2.809\text{ ms}$) agar mencapai target standar $\le 2500\text{ ms}$.
+2. **Endpoint Terautentikasi:** Retest resmi melalui ngrok pada 25 VU menghasilkan rata-rata gabungan 145,84 ms, P95 257 ms, maksimum 5.291 ms, throughput 36,51 req/s. Tujuh label top-level memiliki HTTP 200/302 sebesar 100%; login memiliki assertion JMeter 200 karena redirect telah diikuti, bukan kegagalan HTTP.
+3. **Antarmuka (Lighthouse):** Median lima run resmi melalui ngrok adalah Landing 98/100 dengan LCP 1.582,97 ms dan Login 99/100 dengan LCP 1.584,02 ms. CLS median 0,01534 dan TBT median 10,5/2,5 ms, sehingga defect LCP awal telah terpenuhi.
 
 **Status Kelayakan Akhir:**
 > **LULUS UAT TAHAP PROGRES DENGAN CATATAN OPTIMASI**  
-> *(Sistem valid dan siap untuk tahapan pengujian fungsional lanjutan, dengan kewajiban penerapan in-memory caching dan optimasi LCP sebelum rilis produksi).*
+> *(Sistem valid berdasarkan hasil retest performance dan LCP; defect optimasi awal dapat ditutup setelah review, dengan kewajiban pengujian regresi fungsional dan keamanan lanjutan sebelum rilis produksi).*
