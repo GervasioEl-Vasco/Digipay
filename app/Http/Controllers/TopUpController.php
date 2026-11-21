@@ -35,7 +35,9 @@ class TopUpController extends Controller
             ]);
         });
 
+        \Illuminate\Support\Facades\Cache::forget("user_{$user->id}_dashboard_stats");
+
         return redirect()->route('dashboard')
-            ->with('success', 'Top Up Rp ' . number_format($request->amount, 0, ',', '.') . ' berhasil! 💰');
+            ->with('success', 'Top Up Rp ' . number_format($request->amount, 0, ',', '.') . ' berhasil');
     }
 }

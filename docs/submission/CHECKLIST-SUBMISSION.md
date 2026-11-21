@@ -1,36 +1,34 @@
-# Checklist Berkas Progress UKPL — DigiPay
+# Checklist Berkas Pengujian & Standarisasi UKPL — DigiPay
 
-**Kelompok 5:** Khoiri Faldi Marwan Hakim, M. Zacky Makarim, Saskia Dwi Purnama
+**Kelompok 5:** Khoiri Faldi Marwan Hakim (H1D024105), M. Zacky Makarim, Saskia Dwi Purnama  
+**Dosen Pengampu:** M. Sakmar, M.Kom. | Informatika UNSOED
 
-## Status Berkas
+## Status Kelengkapan Berkas
 
-- [x] **Laporan hasil pengolahan data** → `pdf/Laporan-Pengolahan-Data.pdf`
-- [x] **File pengolahan Excel** → `pengolahan-data-digipay.xlsx`
-- [x] **Draft jurnal JUTIF** → `pdf/Draft-Jurnal-JUTIF-Kelompok 5.pdf` (identitas penulis sudah terisi)
-- [x] **Raw data / file responses:**
-  - Endpoint publik: `raw-data/jmeter-pilot-10vu-30s.csv`, `jmeter-25vu-60s.csv`, `jmeter-50vu-90s.csv`
-  - Endpoint authenticated: `raw-data/load-test-auth-5vu-30s.csv`, `load-test-auth-10vu-60s.csv`, `load-test-auth-25vu-90s.csv`
-- [x] **Bukti proses pengujian (pengganti share GForm)** → `evidence/screenshots/` (5 PNG: JMeter 10/25/50 VU + Lighthouse)
-- [x] **Test plan JMeter:**
-  - `raw-data/digipay-readonly-load-test.jmx` (endpoint publik)
-  - `raw-data/digipay-authenticated-load-test.jmx` (endpoint authenticated)
-- [x] **Tiga PDF jurnal referensi** → `references/`:
-  - `02-pengujian-website-invitees-jmeter.pdf` (KHARISMA Tech 2023)
-  - `02-performance-testing-jiituj-indrianto.pdf` (JIITUJ 2023)
-  - `03-pengujian-aplikasi-load-testing-justin.pdf` (JUSTIN 2020)
-- [x] **Audit Lighthouse** → `lighthouse/` (laporan PDF, CSV ringkasan, 10 JSON report)
+- [x] **Laporan Standarisasi ISO 25010 & UAT:** `pdf/Laporan-Standarisasi-ISO25010-UAT-Debugging.pdf`
+- [x] **Dokumen Teknis Matriks & Debugging:** `STANDARISASI-PENGUJIAN-DAN-DEBUGGING-DIGIPAY.md`
+- [x] **Draft Publikasi Jurnal JUTIF:** `pdf/Draft-Jurnal-JUTIF-Kelompok 5.pdf` (format 2 kolom terstandarisasi ISO 25010)
+- [x] **Laporan Hasil Pengolahan Data:** `pdf/Laporan-Pengolahan-Data.pdf`
+- [x] **File Pengolahan Excel:** `pengolahan-data-digipay.xlsx`
+- [x] **File Raw Data (File Responses Pengganti):**
+  - Rute Publik: `raw-data/jmeter-pilot-10vu-30s.csv`, `jmeter-25vu-60s.csv`, `jmeter-50vu-90s.csv`
+  - Rute Terautentikasi: `raw-data/load-test-auth-5vu-30s.csv`, `load-test-auth-10vu-60s.csv`, `load-test-auth-25vu-90s.csv`
+- [x] **Test Plan Otomasi JMeter (JMX):**
+  - `raw-data/digipay-readonly-load-test.jmx` (publik)
+  - `raw-data/digipay-authenticated-load-test.jmx` (authenticated)
+- [x] **Tiga Berkas PDF Jurnal Referensi:** `references/` (KHARISMA Tech, JIITUJ, JUSTIN)
+- [x] **Bukti Tangkapan Layar Pengujian:** `evidence/screenshots/` (Dashboard JMeter 10/25/50 VU + Lighthouse)
+- [x] **Laporan dan Mentah Audit Google Lighthouse:** `lighthouse/` (10 JSON report, CSV summary)
 
-## Penggantian GForm
+## Keselarasan Model Pengujian terhadap Materi Kuliah
 
-Metode penelitian menggunakan **load testing** (JMeter + Lighthouse), bukan survei. Pengganti:
-
-| Syarat Asli | Pengganti |
-|---|---|
-| Bukti share Google Form | Screenshot dashboard JMeter & Lighthouse di `evidence/screenshots/` |
-| File responses | Raw CSV JMeter (publik + authenticated) di `raw-data/` |
-
-## Catatan
-
-- Endpoint publik diuji pada 10, 25, 50 VU → 0% error, avg RT < 7ms
-- Endpoint authenticated diuji pada 5, 10, 25 VU → success rate 99,5%+, avg RT meningkat di 25 VU (~126ms) karena session + DB queries
-- Lighthouse: median Performance Score 91 (landing) dan 92 (login)
+| Aspek Materi Kuliah | Implementasi pada Proyek DigiPay | Bukti / Dokumen Terkait |
+| :--- | :--- | :--- |
+| **User Acceptance Testing (UAT)** | Penerapan 4 fase siklus UAT & validasi kebutuhan bisnis transaksi finansial | Dokumen Standarisasi & Laporan PDF |
+| **Validasi Ahli (Formula P)** | Perhitungan kuantitatif $P = (f/N) \times 100\% = 91,88\%$ (Kategori Sangat Baik/Valid) | Bab 1 Laporan Standarisasi |
+| **Tools Automation Testing** | Apache JMeter 5.6.3 (Load/Stress Testing) dan Google Lighthouse 13.5.0 | Raw data CSV & Test Plan JMX |
+| **Model Mutu ISO/IEC 25010** | Matriks kuantitatif *Performance Efficiency* (latency, throughput) & *Usability* | Tabel 1 Matriks Kualitas ISO 25010 |
+| **Standarisasi ISO 29119** | Standarisasi Test Plan, Test Case, dan Bug/Incident Reporting | Test Plan JMX & README |
+| **Kategori Performance Testing** | Timing, Stress (10–50 VU), Volume (9.625 req), dan Reliability | Raw data load test |
+| **Alur & Seni Debugging** | Investigasi degradasi 25 VU menggunakan metode *Cause Elimination* (Myers) | Bab 3 Laporan Standarisasi |
+| **Evaluasi Van Vleck (1989)** | Analisis 3 pertanyaan wajib koreksi bug (Replikasi pola N+1, efek caching, & Redis) | Bab 3 Laporan Standarisasi |

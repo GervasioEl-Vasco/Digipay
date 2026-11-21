@@ -39,11 +39,11 @@ class Transaction extends Model
     public function getTypeIconAttribute()
     {
         return match($this->type) {
-            'topup'        => '💰',
-            'transfer_in'  => '📥',
-            'transfer_out' => '📤',
-            'payment'      => '🧾',
-            default        => '💳',
+            'topup'        => 'topup',
+            'transfer_in'  => 'transfer_in',
+            'transfer_out' => 'transfer_out',
+            'payment'      => 'payment',
+            default        => 'default',
         };
     }
 

@@ -42,7 +42,9 @@ class PaymentController extends Controller
             ]);
         });
 
+        \Illuminate\Support\Facades\Cache::forget("user_{$user->id}_dashboard_stats");
+
         return redirect()->route('dashboard')
-            ->with('success', 'Pembayaran ' . $bill->name . ' sebesar ' . $bill->amount_formatted . ' berhasil! 🧾');
+            ->with('success', 'Pembayaran ' . $bill->name . ' sebesar ' . $bill->amount_formatted . ' berhasil');
     }
 }

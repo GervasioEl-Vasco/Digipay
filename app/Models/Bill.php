@@ -29,12 +29,12 @@ class Bill extends Model
     public function getCategoryIconAttribute()
     {
         return match($this->category) {
-            'PLN'      => '⚡',
-            'BPJS'     => '🏥',
-            'Pulsa'    => '📱',
-            'PDAM'     => '💧',
-            'Internet' => '🌐',
-            default    => '📄',
+            'PLN'      => 'pln',
+            'BPJS'     => 'bpjs',
+            'Pulsa'    => 'pulsa',
+            'PDAM'     => 'pdam',
+            'Internet' => 'internet',
+            default    => 'default',
         };
     }
 }

@@ -35,6 +35,6 @@ class RegisterController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('dashboard')->with('success', 'Selamat datang di DigiPay, ' . $user->name . '! 🎉');
+        return redirect()->route('dashboard')->with('success', 'Selamat datang di DigiPay, ' . $user->name);
     }
 }

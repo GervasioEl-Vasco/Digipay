@@ -78,7 +78,10 @@ class TransferController extends Controller
             ]);
         });
 
+        \Illuminate\Support\Facades\Cache::forget("user_{$sender->id}_dashboard_stats");
+        \Illuminate\Support\Facades\Cache::forget("user_{$target->id}_dashboard_stats");
+
         return redirect()->route('dashboard')
-            ->with('success', 'Transfer Rp ' . number_format($request->amount, 0, ',', '.') . ' ke ' . $target->name . ' berhasil! 📤');
+            ->with('success', 'Transfer Rp ' . number_format($request->amount, 0, ',', '.') . ' ke ' . $target->name . ' berhasil');
     }
 }
