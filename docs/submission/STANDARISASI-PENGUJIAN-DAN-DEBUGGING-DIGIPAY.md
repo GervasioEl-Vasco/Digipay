@@ -117,7 +117,7 @@ Berdasarkan 8 dimensi non-fungsional performance testing:
 | `/profile` | 108,52 | 105,00 | 270,00 | 100,00% | **PASS** (< 2000 ms) |
 | `/transfer` | 100,71 | 96,00 | 236,00 | 100,00% | **PASS** (< 2000 ms) |
 
-#### Pengujian melalui Ngrok, 25 VU / 90 detik (23 November 2026)
+#### Pengujian melalui Ngrok, 25 VU / 90 detik (20 November 2026)
 | Endpoint | Sampel | Mean (ms) | P95 (ms) | Max (ms) | Success |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | Login POST `/login` | 489 | 204,78 | 393 | 732 | 100% |
@@ -175,7 +175,7 @@ Evaluasi koreksi bug menggunakan kerangka Van Vleck:
 Pengujian kualitas perangkat lunak DigiPay berbasis standar ISO/IEC 25010, tata kelola ISO/IEC/IEEE 29119, dan validasi ahli dengan Apache JMeter serta Google Lighthouse menyimpulkan:
 1. **Endpoint Publik:** Berkinerja luar biasa dengan efisiensi waktu 5,80–6,47 ms, throughput 36,38 req/s, dan 0% error (*Sangat Baik / Valid*).
 2. **Endpoint Terautentikasi:** Pengujian melalui ngrok pada 25 VU menghasilkan mean gabungan 131,79 ms, P95 255 ms, maksimum 732 ms, throughput 37,32 req/s, dan sample success 100%.
-3. **Antarmuka (Lighthouse):** Lima run melalui ngrok menggunakan header bypass yang dibatasi ke host aplikasi menghasilkan median Landing 93/100 dengan LCP 2.418,03 ms dan Login 95/100 dengan LCP 2.402,62 ms. Audit seluruh 10 halaman UI dan hasil terperinci per route ada pada `lighthouse/route-coverage-ngrok-2026-11-23/summary.csv`.
+3. **Antarmuka (Lighthouse):** Lima run melalui ngrok menggunakan header bypass yang dibatasi ke host aplikasi menghasilkan median Landing 93/100 dengan LCP 2.418,03 ms dan Login 95/100 dengan LCP 2.402,62 ms. Audit seluruh 10 halaman UI dan hasil terperinci per route ada pada `lighthouse/route-coverage-ngrok/summary.csv`.
 4. **Cakupan Fungsional:** 33 skenario untuk 21 entri route/method—termasuk modul user, admin, storage, validasi, dan sesi—lulus. Aksi finansial/profil yang sukses tidak dikirim karena akan mengubah data aktif; batasan dan kasus terperinci tercatat pada `raw-data/full-route-test-cases.md`.
 5. **Temuan Terbuka:** LCP median pada dashboard (2.732,56 ms), transfer (2.590,37 ms), pembayaran (2.782,66 ms), dan dashboard admin (2.592,54 ms) melampaui target 2.500 ms. Accessibility profil bernilai 77; beberapa halaman juga memiliki masalah kontras dan urutan heading.
    Capture individual terpisah menunjukkan variasi yang lebih lebar (Landing 70/3.900 ms; Login 90/2.700 ms), sehingga angka median tidak boleh dibaca sebagai jaminan batas maksimum tiap run.

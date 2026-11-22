@@ -1,6 +1,6 @@
 # Full Route and Functional Test Cases
 
-**Execution date:** 23 November 2026  
+**Execution date:** 20 November 2026  
 **Target:** DigiPay through the ngrok HTTPS URL recorded in `ngrok-test-execution-log.txt`  
 **Result:** 33 passed, 0 failed  
 **Test utility:** `functional-route-smoke.sh`  
@@ -60,7 +60,7 @@ JMeter tests multiple endpoints in the same load run; the full route-level sampl
 
 ## Page Screenshots
 
-The screenshots below show the actual DigiPay pages captured during Lighthouse audits. They are separate from Lighthouse result-report screenshots listed in the next section. Full Lighthouse JSON reports are in `../lighthouse/route-coverage-ngrok-2026-11-23/`.
+The screenshots below show the actual DigiPay pages captured during Lighthouse audits. They are separate from Lighthouse result-report screenshots listed in the next section. Full Lighthouse JSON reports are in `../lighthouse/route-coverage-ngrok/`.
 
 | Page | Screenshot |
 |---|---|
@@ -77,7 +77,7 @@ The screenshots below show the actual DigiPay pages captured during Lighthouse a
 
 ## Lighthouse Results and Findings
 
-Lighthouse 13.6.0 audited all ten UI pages. Pages with an observed boundary miss were measured five times; registration and transaction history have one recorded audit. The complete median table and raw JSON are in `../lighthouse/route-coverage-ngrok-2026-11-23/`.
+Lighthouse 13.6.0 audited all ten UI pages. Pages with an observed boundary miss were measured five times; registration and transaction history have one recorded audit. The complete median table and raw JSON are in `../lighthouse/route-coverage-ngrok/`.
 
 | Page | Runs | Performance | Accessibility | LCP median (ms) | CLS median | TBT median (ms) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -100,7 +100,7 @@ Run-to-run LCP ranges (five-run routes, rounded to milliseconds): Landing 2,384â
 
 ## Tool Result Screenshots
 
-These are screenshots of Apache JMeter-generated HTML result dashboards and official Lighthouse report pages rendered from the saved raw audit JSON. Each Lighthouse screenshot shows one recorded run selected nearest to that route's median LCP; it is a representative run, not a five-run aggregate. The exact median and run counts remain in the table above and `../lighthouse/route-coverage-ngrok-2026-11-23/summary.csv`.
+These are screenshots of Apache JMeter-generated HTML result dashboards and official Lighthouse report pages rendered from the saved raw audit JSON. Each Lighthouse screenshot shows one recorded run selected nearest to that route's median LCP; it is a representative run, not a five-run aggregate. The exact median and run counts remain in the table above and `../lighthouse/route-coverage-ngrok/summary.csv`.
 
 ### Apache JMeter
 

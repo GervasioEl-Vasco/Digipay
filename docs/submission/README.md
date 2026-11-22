@@ -21,20 +21,49 @@ Arsip ini berisi seluruh berkas pengujian kualitas perangkat lunak DigiPay berba
 | **Draft Jurnal JUTIF** | `pdf/Draft-Jurnal-JUTIF-Kelompok 5.pdf` | Draft publikasi ilmiah format JUTIF 2 kolom standar IEEE/ISO |
 | **Laporan Hasil Pengolahan Data** | `pdf/Laporan-Pengolahan-Data.pdf` | Laporan grafik, tabel, dan analisis komparatif performa |
 | **Workbook Pengolahan (Excel)** | `pengolahan-data-digipay.xlsx` | Sheet rekap metrik JMeter, Lighthouse, dan statistik per endpoint |
+| **Naskah Presentasi** | [`NASKAH-PRESENTASI.md`](NASKAH-PRESENTASI.md) | Naskah presentasi 7–9 menit, dilengkapi arahan slide dan jawaban singkat untuk pertanyaan umum |
 | **Artefak JMeter** | `jmeter/` | Folder khusus berisi plans, skrip analisis, hasil, report HTML, log, dan screenshot JMeter; ringkasan ada di `jmeter/RESULTS.md` |
 | **Test Plan JMeter (JMX)** | `jmeter/plans/` | Workload GET publik dan authenticated yang aman dibaca |
 | **Hasil JMeter publik** | `jmeter/results/public/` | Hasil historis skenario GET publik; data lama ditandai `historical/` |
-| **Hasil JMeter authenticated via ngrok** | `jmeter/results/authenticated/ngrok-2026-11-23/` | JTL dan ringkasan run 25 VU/90 detik; 3.359 sampel utama, sample success 100% |
+| **Hasil JMeter authenticated via ngrok** | `jmeter/results/authenticated/ngrok/` | JTL dan ringkasan run 25 VU/90 detik; 3.359 sampel utama, sample success 100% |
 | **Report dan bukti JMeter** | `jmeter/reports/`<br>`jmeter/evidence/screenshots/` | Report HTML dan screenshot skenario publik serta breakdown sampler authenticated |
 | **Artefak Lighthouse** | `lighthouse/` | JSON audit, ringkasan, ekstensi ngrok, dan bukti screenshot terpisah dari JMeter |
 | **Bypass Ngrok untuk Audit Browser** | `lighthouse/tools/ngrok-header-extension/` | Header hanya ditambahkan pada request ke host ngrok; tidak mengganggu request aset pihak ketiga |
-| **Raw Data Google Lighthouse** | `lighthouse/ngrok-2026-11-23/`<br>`lighthouse/route-coverage-ngrok-2026-11-23/` | Lima audit landing/login dan audit sepuluh halaman, termasuk summary CSV |
+| **Raw Data Google Lighthouse** | `lighthouse/ngrok/`<br>`lighthouse/route-coverage-ngrok/` | Lima audit landing/login dan audit sepuluh halaman, termasuk summary CSV |
 | **Cakupan Semua Route** | `raw-data/full-route-test-cases.md`<br>`raw-data/functional-route-smoke.sh`<br>`raw-data/functional-route-smoke-ngrok.csv` | 33 skenario untuk route publik, user, admin, storage, validasi form, dan sesi |
 | **Screenshot Semua Halaman UI** | `lighthouse/evidence/page-screenshots/` | 10 screenshot halaman DigiPay yang diaudit |
 | **Screenshot hasil Lighthouse per halaman** | `lighthouse/evidence/report-screenshots/` | 10 screenshot report Lighthouse, masing-masing dipasangkan ke route UI; run representatif dipilih dari JSON mentah |
 | **Log Eksekusi Pengujian** | `ngrok-test-execution-log.txt` | Perintah, konfigurasi, dan hasil tools |
 | **Paket Lampiran Pengujian** | `DigiPay-Paket-Pengujian-Kualitas.zip` | Arsip laporan, testcase, screenshot, log, raw data, dan skrip; tanpa kredensial akun |
 | **Jurnal Referensi** | `references/` | 3 berkas PDF jurnal terakreditasi |
+
+---
+
+## Artefak Pendukung Pengujian
+
+Artefak berikut menyertai hasil uji agar skenario dapat ditelusuri dan bukti hasilnya dapat diperiksa:
+
+### JMeter
+- **Test plan (`.jmx`):** [`jmeter/plans/`](jmeter/plans/) berisi workload GET publik dan authenticated melalui ngrok.
+- **Hasil mentah:** [`jmeter/results/`](jmeter/results/) berisi JTL untuk run ngrok dan CSV hasil skenario historis; hasil historis dipisahkan dalam folder `historical/`.
+- **Report HTML:** [`jmeter/reports/`](jmeter/reports/) berisi dashboard hasil run authenticated.
+- **Screenshot:** [`jmeter/evidence/screenshots/`](jmeter/evidence/screenshots/) berisi bukti hasil tiap skenario dan statistik sampler per route.
+- **Skrip analisis:** [`jmeter/scripts/`](jmeter/scripts/) berisi skrip untuk mengolah CSV hasil JMeter.
+- **Ringkasan dan cara reproduksi:** [`jmeter/RESULTS.md`](jmeter/RESULTS.md) mencatat konfigurasi, metrik, lokasi bukti, dan perintah untuk menjalankan kembali test plan.
+
+### Lighthouse
+- **Hasil mentah dan rekap:** [`lighthouse/route-coverage-ngrok/`](lighthouse/route-coverage-ngrok/) berisi JSON audit dan summary CSV untuk sepuluh halaman; [`lighthouse/ngrok/`](lighthouse/ngrok/) berisi run berulang landing dan login.
+- **Bukti visual:** [`lighthouse/evidence/page-screenshots/`](lighthouse/evidence/page-screenshots/) berisi tangkapan halaman aplikasi, sedangkan [`lighthouse/evidence/report-screenshots/`](lighthouse/evidence/report-screenshots/) berisi screenshot report Lighthouse.
+- **Capture tambahan:** [`lighthouse/evidence/single-run-captures/`](lighthouse/evidence/single-run-captures/) menyimpan report HTML/PNG dari capture individual.
+- **Tool bantu ngrok:** [`lighthouse/tools/ngrok-header-extension/`](lighthouse/tools/ngrok-header-extension/) berisi ekstensi yang membatasi header bypass peringatan ngrok ke host aplikasi.
+- **Dokumentasi artefak:** [`lighthouse/README.md`](lighthouse/README.md) menjelaskan isi folder dan temuan audit.
+
+### Pengujian fungsional dan log
+- **Test case dan pemetaan bukti:** [`raw-data/full-route-test-cases.md`](raw-data/full-route-test-cases.md) menjelaskan 33 skenario, hasil, batasan data, serta lokasi screenshot JMeter dan Lighthouse.
+- **Skrip dan hasil eksekusi:** [`raw-data/functional-route-smoke.sh`](raw-data/functional-route-smoke.sh), [`raw-data/functional-route-smoke-ngrok.csv`](raw-data/functional-route-smoke-ngrok.csv), dan [`raw-data/functional-route-smoke-ngrok.txt`](raw-data/functional-route-smoke-ngrok.txt).
+- **Log konfigurasi dan eksekusi:** [`ngrok-test-execution-log.txt`](ngrok-test-execution-log.txt).
+
+File kredensial yang dibutuhkan test plan authenticated hanya disimpan secara lokal dan tidak dimasukkan ke arsip submission.
 
 ---
 
@@ -56,7 +85,7 @@ Arsip ini berisi seluruh berkas pengujian kualitas perangkat lunak DigiPay berba
 
 ### 2. Standarisasi Model Pengujian (ISO/IEC/IEEE 29119 & ISO/IEC 25010)
 - **Matriks Transformasi Kualitas:** Memetakan karakteristik *Performance Efficiency* (Time Behavior, Throughput), *Reliability*, *Usability*, dan *Functional Correctness* ke dalam ambang batas kelulusan kuantitatif (*Pass/Fail Threshold*).
-- Pada skenario ngrok yang dijalankan, endpoint autentikasi memenuhi ambang mean response time $< 2000\text{ ms}$ dan sample success 100%. Skor Performance semua halaman UI memenuhi batas $\ge 85$, tetapi empat halaman tidak memenuhi LCP median $\le 2500\text{ ms}$. Perincian hasil setiap halaman tercatat pada `lighthouse/route-coverage-ngrok-2026-11-23/summary.csv`.
+- Pada skenario ngrok yang dijalankan, endpoint autentikasi memenuhi ambang mean response time $< 2000\text{ ms}$ dan sample success 100%. Skor Performance semua halaman UI memenuhi batas $\ge 85$, tetapi empat halaman tidak memenuhi LCP median $\le 2500\text{ ms}$. Perincian hasil setiap halaman tercatat pada `lighthouse/route-coverage-ngrok/summary.csv`.
 
 ### 3. Pengujian Kinerja dan Seni Debugging Terstruktur
 - **Dimensi Pengujian Kinerja:** Menerapkan *Timing Testing*, *Stress Testing*, *Volume Testing*, dan *Quality/Reliability Testing*.

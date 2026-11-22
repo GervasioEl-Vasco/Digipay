@@ -6,7 +6,7 @@
 - Target: DigiPay through the ngrok HTTPS tunnel
 - Workload: 25 virtual users, 10-second ramp-up, 90 seconds
 - Test plan: [`plans/digipay-authenticated-load-test.jmx`](./plans/digipay-authenticated-load-test.jmx)
-- Raw JTL and summary: [`results/authenticated/ngrok-2026-11-23/`](./results/authenticated/ngrok-2026-11-23/)
+- Raw JTL and summary: [`results/authenticated/ngrok/`](./results/authenticated/ngrok/)
 - HTML report: [`reports/ngrok-authenticated-25vu-90s/`](./reports/ngrok-authenticated-25vu-90s/)
 - Screenshots: [`evidence/screenshots/`](./evidence/screenshots/)
 
