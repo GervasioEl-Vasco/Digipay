@@ -1,0 +1,105 @@
+{
+  "test": "DigiPay authenticated workload via ngrok",
+  "url": "https://strife-wistful-frosting.ngrok-free.dev",
+  "virtual_users": 25,
+  "ramp_up_seconds": 10,
+  "duration_seconds": 90,
+  "top_level_sample_count": 3359,
+  "all_jmeter_samples": 4493,
+  "mean_ms": 131.79,
+  "median_ms": 109,
+  "p95_ms": 255,
+  "max_ms": 732,
+  "throughput_req_s": 37.32,
+  "success_pct": 100.0,
+  "http_status_codes": {
+    "200": 3926,
+    "302": 567
+  },
+  "endpoints": [
+    {
+      "endpoint": "Login POST /login",
+      "count": 489,
+      "mean_ms": 204.78,
+      "median_ms": 174,
+      "p95_ms": 393,
+      "max_ms": 732,
+      "jmeter_success_pct": 100.0,
+      "http_codes": {
+        "200": 489
+      }
+    },
+    {
+      "endpoint": "Dashboard GET /dashboard",
+      "count": 485,
+      "mean_ms": 119.0,
+      "median_ms": 100,
+      "p95_ms": 227,
+      "max_ms": 321,
+      "jmeter_success_pct": 100.0,
+      "http_codes": {
+        "200": 485
+      }
+    },
+    {
+      "endpoint": "History GET /history",
+      "count": 473,
+      "mean_ms": 127.16,
+      "median_ms": 109,
+      "p95_ms": 237,
+      "max_ms": 470,
+      "jmeter_success_pct": 100.0,
+      "http_codes": {
+        "200": 473
+      }
+    },
+    {
+      "endpoint": "Payment GET /payment",
+      "count": 479,
+      "mean_ms": 125.2,
+      "median_ms": 110,
+      "p95_ms": 236,
+      "max_ms": 436,
+      "jmeter_success_pct": 100.0,
+      "http_codes": {
+        "200": 479
+      }
+    },
+    {
+      "endpoint": "Profile GET /profile",
+      "count": 470,
+      "mean_ms": 112.54,
+      "median_ms": 96.0,
+      "p95_ms": 203,
+      "max_ms": 456,
+      "jmeter_success_pct": 100.0,
+      "http_codes": {
+        "200": 470
+      }
+    },
+    {
+      "endpoint": "TopUp GET /topup",
+      "count": 482,
+      "mean_ms": 117.57,
+      "median_ms": 99.0,
+      "p95_ms": 231,
+      "max_ms": 411,
+      "jmeter_success_pct": 100.0,
+      "http_codes": {
+        "200": 482
+      }
+    },
+    {
+      "endpoint": "Transfer GET /transfer",
+      "count": 481,
+      "mean_ms": 114.64,
+      "median_ms": 99,
+      "p95_ms": 200,
+      "max_ms": 326,
+      "jmeter_success_pct": 100.0,
+      "http_codes": {
+        "200": 481
+      }
+    }
+  ]
+}

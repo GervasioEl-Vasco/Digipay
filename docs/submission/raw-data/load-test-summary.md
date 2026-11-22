@@ -195,33 +195,25 @@ Authenticated routes juga menunjukkan performa baik di low load (5-10 VU) dengan
 4. Test dengan lebih banyak concurrent users untuk menentukan breaking point
 5. Enable CSRF kembali setelah load testing selesai
 
-## Retest Setelah Optimasi - 25 VU, 90 detik
+## Pengujian Terautentikasi melalui Ngrok — 25 VU, 90 detik
 
-Tanggal retest: 22 November 2026
-Lingkungan resmi: aplikasi Laravel melalui ngrok `https://strife-wistful-frosting.ngrok-free.dev`, Apache JMeter, 25 thread, 90 detik.
+Tanggal: 23 November 2026. Target: `https://strife-wistful-frosting.ngrok-free.dev`. Apache JMeter 5.6.3; ramp-up 10 detik; 25 thread; durasi 90 detik. Test plan mengirim header bypass peringatan browser ngrok dan mengharapkan respons login akhir HTTP 200 setelah redirect.
 
-| Endpoint | Request | Mean (ms) | Median (ms) | P95 (ms) | Max (ms) | Success |
-|----------|---------|-----------|-------------|----------|----------|---------|
-| Login POST `/login` | 479 | 283.07 | 184 | 507 | 5.291 | 100% HTTP 200 |
-| `/dashboard` | 474 | 124.14 | 107 | 213 | 484 | 100% |
-| `/history` | 463 | 129.89 | 116 | 202 | 449 | 100% |
-| `/payment` | 468 | 130.20 | 115 | 231 | 463 | 100% |
-| `/profile` | 462 | 113.44 | 99 | 205 | 584 | 100% |
-| `/topup` | 471 | 121.46 | 103 | 237 | 1.107 | 100% |
-| `/transfer` | 469 | 115.40 | 103 | 184 | 617 | 100% |
+| Endpoint | Sampel utama | Mean (ms) | Median (ms) | P95 (ms) | Max (ms) | Success |
+|----------|---------------|-----------|-------------|----------|----------|---------|
+| Login POST `/login` | 489 | 204.78 | 174 | 393 | 732 | 100% |
+| `/dashboard` | 485 | 119.00 | 100 | 227 | 321 | 100% |
+| `/history` | 473 | 127.16 | 109 | 237 | 470 | 100% |
+| `/payment` | 479 | 125.20 | 110 | 236 | 436 | 100% |
+| `/profile` | 470 | 112.54 | 96 | 203 | 456 | 100% |
+| `/topup` | 482 | 117.57 | 99 | 231 | 411 | 100% |
+| `/transfer` | 481 | 114.64 | 99 | 200 | 326 | 100% |
 
-Metrik gabungan top-level: 3.286 request, rata-rata 145.84 ms, median 112 ms, P95 257 ms, maksimum 5.291 ms, throughput 36.51 req/s. Semua 4.388 status HTTP pada seluruh hasil CSV adalah 200/302. Hasil JMeter assertion `89.08%` dipengaruhi assertion login yang mengharapkan 302 tanpa mempertimbangkan redirect yang sudah diikuti menjadi 200; endpoint terautentikasi lainnya menerima 200.
+Metrik gabungan tujuh sampler utama: 3.359 request, mean 131.79 ms, median 109 ms, P95 255 ms, maksimum 732 ms, throughput 37.32 req/s, dan JMeter sample success 100%. JMeter menyimpan 4.493 sampel termasuk redirect: 3.926 respons HTTP 200 dan 567 respons HTTP 302. Seluruh respons memenuhi alur yang diharapkan.
 
-Perbandingan dengan hasil baseline lokal lama:
+Hasil sebelumnya dicatat terpisah sebagai data historis. Pengujian melalui ngrok di atas merupakan hasil pengujian saat ini; kondisi jaringan publik dapat membuat latensi berbeda dari pengujian lokal.
 
-| Metrik | Baseline lama | Retest resmi ngrok | Perubahan |
-|--------|----------------|--------------------|-----------|
-| Mean seluruh rute terautentikasi | 125.94 ms | 145.84 ms | Lebih lambat 15.80% |
-| `/dashboard` mean | 154.07 ms | 124.14 ms | Lebih cepat 19.44% |
-| `/dashboard` max | 4.094 ms | 484 ms | Lebih cepat 88.18% |
-| HTTP 200/302 | 99.74% success | 100% HTTP 200/302 | Naik 0.26 poin persentase |
-
-Berkas mentah dan ringkasan:
-- `load-test-auth-retest-ngrok-25vu-90s.jtl`
-- `load-test-auth-retest-ngrok-25vu-90s-summary.json`
-- `jmeter-retest-ngrok-25vu-90s-report/`
+Artefak:
+- `load-test-authenticated-ngrok-25vu-90s.jtl`
+- `load-test-authenticated-ngrok-25vu-90s-summary.json`
+- `jmeter-authenticated-ngrok-25vu-90s-report/`

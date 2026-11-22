@@ -1,0 +1,54 @@
+DIGIPAY TEST EXECUTION LOG
+Tanggal: 23 November 2026
+URL: https://strife-wistful-frosting.ngrok-free.dev
+Local target: http://127.0.0.1:8181
+Ngrok browser warning header: ngrok-skip-browser-warning: 1
+
+SERVER
+- php artisan serve --host=127.0.0.1 --port=8181
+- ngrok http 8181
+- Landing dan login diverifikasi HTTP 200.
+
+LIGHTHOUSE
+Browser runs: 5 per page, Chrome headless, Lighthouse 13.6.0.
+Ngrok bypass header digunakan supaya Lighthouse mengaudit halaman DigiPay, bukan halaman peringatan ngrok.
+
+Landing:
+- Performance median: 95/100
+- LCP median: 2299.54 ms
+- CLS median: 0
+- TBT median: 0 ms
+
+Login:
+- Performance median: 95/100
+- LCP median: 2295.34 ms
+- CLS median: 0
+- TBT median: 0 ms
+
+JMETER
+Command:
+jmeter -n -t digipay-authenticated-load-test.jmx -Jthreads=25 -Jrampup=10 -Jduration=90 -Jhost=strife-wistful-frosting.ngrok-free.dev -Jport=443 -Jprotocol=https -l load-test-authenticated-ngrok-25vu-90s.jtl -e -o jmeter-authenticated-ngrok-25vu-90s-report
+
+Configuration: 25 VU, 10-second ramp-up, 90-second duration.
+- Top-level samples: 3359
+- Total samples including redirect sub-samples: 4493
+- Mean top-level response: 131.79 ms
+- Median: 109 ms
+- P95: 255 ms
+- Maximum: 732 ms
+- Throughput: 37.32 req/s
+- JMeter sample success: 100%
+- HTTP response codes: 3926 × 200 and 567 × 302
+- Login final response: HTTP 200 after following its 302 redirect.
+- Authenticated routes: HTTP 200.
+
+Endpoint means (top-level samples):
+- Login: 204.78 ms
+- Dashboard: 119.00 ms
+- History: 127.16 ms
+- Payment: 125.20 ms
+- Profile: 112.54 ms
+- TopUp: 117.57 ms
+- Transfer: 114.64 ms
+
+The JMeter plan uses the ngrok skip-warning request header and validates the final login response after following the redirect.

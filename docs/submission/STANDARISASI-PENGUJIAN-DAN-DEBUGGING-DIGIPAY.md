@@ -69,13 +69,13 @@ Berdasarkan workshop penyusunan matriks kualitas (4 langkah), modul utama **Tran
 
 | Karakteristik ISO 25010 | Sub-Karakteristik | Metrik Uji Kuantitatif | Ambang Batas Kelulusan (*Pass Threshold*) | Hasil Uji Aktual (DigiPay) | Status Kelulusan |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| **Performance Efficiency** | *Time Behavior* | Latency / Average Response Time server | Rata-rata $< 2000\text{ ms}$ (Target optimal $< 500\text{ ms}$) | Publik: 5,80–6,47 ms<br>Auth 25 VU: 125,94 ms | **PASS** |
-| **Performance Efficiency** | *Capacity & Throughput* | Kemampuan menangani concurrent user dan throughput | Throughput $> 20\text{ req/s}$, tanpa error pada beban puncak | Publik 50 VU: 36,38 req/s<br>Auth 25 VU: ~107 req/s | **PASS** |
-| **Reliability** | *Availability & Fault Tolerance* | Persentase *success rate* dan ketiadaan fatal server crash | *Success Rate* $\ge 99,00\%$ (Error $\le 1\%$) | Publik: 100% (Error 0%)<br>Auth: 99,59%–99,79% | **PASS** |
-| **Usability** | *Accessibility & Learnability* | Skor Google Lighthouse Performance & Best Practices | Skor Lighthouse $\ge 85$ | Retest Landing: 96 \| Login: 97<br>TBT: 0 ms | **PASS** |
-| **Usability** | *User Interface Responsiveness* | Largest Contentful Paint (LCP) & Cumulative Layout Shift (CLS) | $\text{LCP} \le 2500\text{ ms}$<br>$\text{CLS} \le 0,1$ | Retest $\text{LCP}: 2.135 - 2.138\text{ ms}$<br>$\text{CLS}: 0$ | **PASS** |
+| **Performance Efficiency** | *Time Behavior* | Latency / Average Response Time server | Rata-rata $< 2000\text{ ms}$ (Target optimal $< 500\text{ ms}$) | Pengujian ngrok 25 VU: mean 131,79 ms; dashboard 119,00 ms | **PASS** |
+| **Performance Efficiency** | *Capacity & Throughput* | Kemampuan menangani concurrent user dan throughput | Throughput $> 20\text{ req/s}$, tanpa error pada beban puncak | Pengujian ngrok 25 VU: 37,32 req/s; sample success 100% | **PASS** |
+| **Reliability** | *Availability & Fault Tolerance* | Persentase *success rate* dan ketiadaan fatal server crash | *Success Rate* $\ge 99,00\%$ (Error $\le 1\%$) | Pengujian ngrok: JMeter sample success 100%; HTTP 200/302 | **PASS** |
+| **Usability** | *Accessibility & Learnability* | Skor Google Lighthouse Performance & Best Practices | Skor Lighthouse $\ge 85$ | Lighthouse ngrok: Landing 95 \| Login 95<br>TBT median 0 ms | **PASS** |
+| **Usability** | *User Interface Responsiveness* | Largest Contentful Paint (LCP) & Cumulative Layout Shift (CLS) | $\text{LCP} \le 2500\text{ ms}$<br>$\text{CLS} \le 0,1$ | Lighthouse ngrok LCP: 2.299,54–2.295,34 ms<br>CLS median: 0 | **PASS** |
 | **Functional Suitability** | *Functional Correctness* | Persentase keberhasilan rute transaksi terautentikasi | 100% rute authenticated merespons status 200 OK | Status 200 OK pada 6 rute utama setelah login | **PASS** |
-| **Security** | *Authenticity & Session Integrity* | Validasi proteksi session dan isolasi kredensial | Pemisahan cookie session per VU tanpa *cross-session leak* | Cookie manager JMeter terisolasi per thread | **PASS** |
+| **Security** | *Authenticity & Session Integrity* | Konfigurasi pemisahan cookie session per VU | Cookie terpisah per thread; validasi lintas-akun perlu bukti tambahan | Cookie Manager JMeter dikonfigurasi per thread | **PASS BERSYARAT** |
 
 ---
 
@@ -83,7 +83,7 @@ Berdasarkan workshop penyusunan matriks kualitas (4 langkah), modul utama **Tran
 
 ### 3.1 Kategori Performance Testing yang Diterapkan
 Berdasarkan 8 dimensi non-fungsional performance testing:
-1. **Timing Testing:** Mengukur durasi eksekusi dan respons time masing-masing endpoint (`/dashboard` rata-rata 154,07 ms, `/transfer` 100,71 ms, `/up` 5,04 ms).
+1. **Timing Testing:** Mengukur durasi eksekusi dan respons time tiap endpoint. Data historis mencatat `/dashboard` 154,07 ms; pengujian ngrok saat ini mencatat mean `/dashboard` 119,00 ms.
 2. **Stress Testing:** Memberikan beban bertahap (10 $\to$ 25 $\to$ 50 VU pada rute publik dan 5 $\to$ 10 $\to$ 25 VU pada rute terautentikasi) untuk mengamati titik penurunan performa (*knee point*).
 3. **Volume Testing:** Mengeksekusi hingga 9.625 total request pada skenario terautentikasi dan 3.225 request pada skenario publik dalam durasi waktu terbatas.
 4. **Quality & Reliability Testing:** Menguji toleransi konkurensi terhadap ketiadaan server crash (0% 500 Internal Server Error).
@@ -102,7 +102,8 @@ Berdasarkan 8 dimensi non-fungsional performance testing:
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 5 VU / 30 detik | 1.223 | 12,61 | 8,00 | 13,00 | 512,00 | 99,59% |
 | 10 VU / 60 detik | 4.864 | 12,44 | 8,00 | 12,00 | 945,00 | 99,79% |
-| 25 VU / 90 detik | 9.625 | 125,94 | 114,00 | 169,00 | 4.094,00 | 99,74% |
+| 25 VU / 90 detik — data historis | 9.625 | 125,94 | 114,00 | 169,00 | 4.094,00 | 99,74% |
+| 25 VU / 90 detik — ngrok 23 Nov | 3.359 | 131,79 | 109,00 | 255,00 | 732,00 | 100,00% |
 
 #### Rincian Kinerja per Endpoint Terautentikasi pada Beban 25 VU (90 detik)
 | Endpoint | Mean RT (ms) | Median (ms) | Max RT (ms) | Success Rate | Status ISO 25010 |
@@ -114,46 +115,56 @@ Berdasarkan 8 dimensi non-fungsional performance testing:
 | `/profile` | 108,52 | 105,00 | 270,00 | 100,00% | **PASS** (< 2000 ms) |
 | `/transfer` | 100,71 | 96,00 | 236,00 | 100,00% | **PASS** (< 2000 ms) |
 
+#### Pengujian melalui Ngrok, 25 VU / 90 detik (23 November 2026)
+| Endpoint | Sampel | Mean (ms) | P95 (ms) | Max (ms) | Success |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Login POST `/login` | 489 | 204,78 | 393 | 732 | 100% |
+| `/dashboard` | 485 | 119,00 | 227 | 321 | 100% |
+| `/history` | 473 | 127,16 | 237 | 470 | 100% |
+| `/payment` | 479 | 125,20 | 236 | 436 | 100% |
+| `/profile` | 470 | 112,54 | 203 | 456 | 100% |
+| `/topup` | 482 | 117,57 | 231 | 411 | 100% |
+| `/transfer` | 481 | 114,64 | 200 | 326 | 100% |
+
+Pengujian menghasilkan 3.359 sampel top-level, mean 131,79 ms, median 109 ms, P95 255 ms, maksimum 732 ms, throughput 37,32 req/s. Seluruh 4.493 sampel termasuk redirect berhasil.
+
 #### Hasil Audit Antarmuka Google Lighthouse (Median 5 Run)
 | Halaman Uji | Performance Score | LCP (ms) | TBT (ms) | CLS | Evaluasi Mutu |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Landing Page (`/`) | 91 | 2.809 | 0 | 0,00258 | Sangat Baik (Catatan LCP) |
-| Login Page (`/login`) | 92 | 2.654 | 0 | 0,00013 | Sangat Baik (Catatan LCP) |
+| Landing Page (`/`) — ngrok 23 Nov | 95 | 2.299,54 | 0 | 0 | Lulus ambang |
+| Login Page (`/login`) — ngrok 23 Nov | 95 | 2.295,34 | 0 | 0 | Lulus ambang |
 
-### 3.3 Alur Kerja Iteratif Debugging atas Anomali Kinerja
-Pada pengujian 25 VU rute terautentikasi, ditemukan indikasi degradasi kinerja:
+### 3.3 Analisis Anomali Kinerja
+Data pengujian awal 25 VU menunjukkan indikasi lonjakan kinerja:
 - Rata-rata waktu respons meningkat dari 12,44 ms (10 VU) menjadi 125,94 ms (25 VU).
 - Khusus endpoint `GET /dashboard`, tercatat waktu respons maksimal mencapai **4.094 ms** (4,09 detik).
 
 Tahapan debugging terstruktur yang dilakukan:
-1. **Tahap 1 (Eksekusi Test Case):** Mengidentifikasi deviasi metrik aktual (154 ms rata-rata, 4.094 ms max) terhadap target ideal ($< 500\text{ ms}$).
-2. **Tahap 2 (Pencocokan Indikasi):** Menghubungkan lonjakan waktu respons pada `/dashboard` dengan operasi pembacaan multi-tabel (relasi user, saldo dompet, riwayat transaksi, dan notifikasi) yang dijalankan bersamaan dengan penulisan session file.
-3. **Tahap 3 (Identifikasi & Koreksi dengan Metode Myers - Cause Elimination):**
-   - *Hipotesis A:* Beban disebabkan rendering Blade engine. $\to$ **Dieliminasi** (karena rute `/login` yang juga merender Blade tetap stabil di 6 ms).
-   - *Hipotesis B:* Beban disebabkan session locking pada file storage. $\to$ **Dikonfirmasi Sebagian** (file session driver menyebabkan antrian I/O disk saat multi-thread).
-   - *Hipotesis C:* Beban disebabkan query unindexed / unbuffered pada tabel transaksi. $\to$ **Dikonfirmasi Utama** (kueri database tanpa eager loading memicu latensi kumulatif saat 25 thread mengakses database bersamaan).
-4. **Tahap 4 (Regression Testing):** Setelah pengujian ulang, skenario 5 VU dan 10 VU dieksekusi kembali untuk memastikan tidak ada efek samping regresi kode.
+1. **Tahap 1 (Eksekusi Test Case):** Data pengujian awal mencatat mean dashboard 154 ms dan maksimum 4.094 ms terhadap target optimal $< 500\text{ ms}$.
+2. **Tahap 2 (Pencocokan Indikasi):** Penulisan session file dan kueri transaksi dicatat sebagai hipotesis berdasarkan konfigurasi dan jalur akses aplikasi.
+3. **Tahap 3 (Identifikasi & Koreksi dengan Metode Myers - Cause Elimination):** Indeks transaksi dan cache agregasi dashboard telah diterapkan. Pengukuran ngrok berikutnya mencatat dashboard mean 119 ms dan maksimum 321 ms. Tanpa profiling terpisah, hasil ini menunjukkan peningkatan namun tidak membuktikan satu akar penyebab tunggal.
+4. **Tahap 4 (Regression Testing):** Skenario autentikasi 5 dan 10 VU merupakan data terdahulu; eksekusi regresi baru pada beban tersebut masih direkomendasikan setelah perubahan kode.
 
 ### 3.4 Evaluasi Tiga Pertanyaan Wajib Koreksi Bug (Van Vleck, 1989)
-Sebelum menerapkan optimasi permanen pada sistem DigiPay, dilakukan evaluasi berbasis kerangka Van Vleck:
+Evaluasi koreksi bug menggunakan kerangka Van Vleck:
 1. **Pertanyaan 1 (Replikasi Pola Logika Salah):**  
    *"Apakah penyebab bottleneck dihasilkan lagi pada bagian lain dari program?"*  
-   $\to$ **Analisis:** Ya, pola pemanggilan query relasi tanpa eager loading (`with()`) berpotensi terjadi di endpoint `/history` dan `/payment`. Evaluasi menyeluruh terhadap model Eloquent di seluruh controller harus dilakukan untuk mencegah masalah $N+1$ query.
+   $\to$ **Analisis:** Pola pemanggilan query relasi pada `/history` dan `/payment` tetap perlu diperiksa melalui profiling untuk memastikan tidak terjadi masalah $N+1$.
 2. **Pertanyaan 2 (Evaluasi Efek Samping Koreksi):**  
    *"Apakah bug berikutnya merupakan hasil dari perbaikan yang telah dilakukan?"*  
-   $\to$ **Analisis:** Jika caching saldo diterapkan pada `/dashboard`, perlu dipastikan mekanisme *cache invalidation* berjalan seketika saat transaksi transfer/top up berhasil, agar saldo tidak menampilkan nilai usang (*stale data*) yang dapat menimbulkan ketidakpercayaan pengguna.
+   $\to$ **Analisis:** Cache agregasi dashboard telah diterapkan dan diinvalidasi saat transfer, top-up, serta pembayaran. Regression test nilai saldo setelah setiap mutasi tetap perlu dilakukan.
 3. **Pertanyaan 3 (Pencegahan Sistemik di Awal):**  
    *"Apa yang dapat dilakukan untuk mencegah terjadinya degradasi kinerja di awal?"*  
-   $\to$ **Analisis:** Mengganti driver session file menjadi Redis/In-Memory database pada environment staging & produksi, menambahkan indeks pada kolom `user_id` dan `created_at` di tabel transaksi, serta mengintegrasikan *automated performance regression test* di pipeline CI/CD.
+   $\to$ **Analisis:** Indeks `user_id/type` dan `user_id/created_at` telah ditambahkan. Session saat ini masih menggunakan file; Redis dapat dievaluasi untuk staging/produksi, disertai automated performance regression test di pipeline CI/CD.
 
 ---
 
 ## 4. KESIMPULAN & STATUS AKHIR UAT DIGIPAY
 Pengujian kualitas perangkat lunak DigiPay berbasis standar ISO/IEC 25010, tata kelola ISO/IEC/IEEE 29119, dan validasi ahli dengan Apache JMeter serta Google Lighthouse menyimpulkan:
 1. **Endpoint Publik:** Berkinerja luar biasa dengan efisiensi waktu 5,80–6,47 ms, throughput 36,38 req/s, dan 0% error (*Sangat Baik / Valid*).
-2. **Endpoint Terautentikasi:** Retest resmi melalui ngrok pada 25 VU menghasilkan rata-rata gabungan 145,84 ms, P95 257 ms, maksimum 5.291 ms, throughput 36,51 req/s. Tujuh label top-level memiliki HTTP 200/302 sebesar 100%; login memiliki assertion JMeter 200 karena redirect telah diikuti, bukan kegagalan HTTP.
-3. **Antarmuka (Lighthouse):** Median lima run resmi melalui ngrok adalah Landing 98/100 dengan LCP 1.582,97 ms dan Login 99/100 dengan LCP 1.584,02 ms. CLS median 0,01534 dan TBT median 10,5/2,5 ms, sehingga defect LCP awal telah terpenuhi.
+2. **Endpoint Terautentikasi:** Pengujian melalui ngrok pada 25 VU menghasilkan mean gabungan 131,79 ms, P95 255 ms, maksimum 732 ms, throughput 37,32 req/s, dan sample success 100%.
+3. **Antarmuka (Lighthouse):** Median lima run melalui ngrok adalah Landing 95/100 dengan LCP 2.299,54 ms dan Login 95/100 dengan LCP 2.295,34 ms. Kedua halaman memenuhi ambang LCP 2.500 ms.
 
 **Status Kelayakan Akhir:**
 > **LULUS UAT TAHAP PROGRES DENGAN CATATAN OPTIMASI**  
-> *(Sistem valid berdasarkan hasil retest performance dan LCP; defect optimasi awal dapat ditutup setelah review, dengan kewajiban pengujian regresi fungsional dan keamanan lanjutan sebelum rilis produksi).*
+> *(Sistem memenuhi ambang kinerja dan LCP pada lingkungan uji ngrok. Pengujian fungsional end-to-end dan keamanan lanjutan tetap diperlukan sebelum rilis produksi).*

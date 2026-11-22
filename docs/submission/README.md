@@ -24,8 +24,11 @@ Arsip ini berisi seluruh berkas pengujian kualitas perangkat lunak DigiPay berba
 | **Raw Data Load Testing Publik** | `raw-data/jmeter-pilot-10vu-30s.csv`<br>`raw-data/jmeter-25vu-60s.csv`<br>`raw-data/jmeter-50vu-90s.csv` | Log mentah respons JMeter untuk endpoint GET publik (/, /login, /up) |
 | **Raw Data Load Testing Authenticated** | `raw-data/load-test-auth-5vu-30s.csv`<br>`raw-data/load-test-auth-10vu-60s.csv`<br>`raw-data/load-test-auth-25vu-90s.csv` | Log mentah respons JMeter untuk rute terautentikasi (/dashboard, /transfer, dll.) |
 | **Test Plan JMeter (JMX)** | `raw-data/digipay-readonly-load-test.jmx`<br>`raw-data/digipay-authenticated-load-test.jmx` | Skrip eksekusi otomasi JMeter |
-| **Bukti Tangkapan Layar Pengujian** | `evidence/screenshots/` | 5 file PNG screenshot dashboard JMeter & Lighthouse |
-| **Raw Data Google Lighthouse** | `lighthouse/` | 10 file JSON report hasil audit peramban & ringkasan CSV |
+| **Hasil Pengujian Ngrok** | `raw-data/load-test-authenticated-ngrok-25vu-90s.jtl`<br>`raw-data/jmeter-authenticated-ngrok-25vu-90s-report/` | Hasil JMeter 25 VU/90 detik, HTTP 200/302, sample success 100% |
+| **Bukti Tangkapan Layar** | `evidence/screenshots/ngrok-2026-11-23/` | Screenshot halaman DigiPay, report Lighthouse, dan report JMeter |
+| **Raw Data Google Lighthouse** | `lighthouse/ngrok-2026-11-23/` | Lima audit JSON per halaman dan ringkasan median |
+| **Log Eksekusi Pengujian** | `ngrok-test-execution-log.txt` | Perintah, konfigurasi, dan hasil tools |
+| **Paket Lampiran Pengujian** | `DigiPay-Paket-Pengujian-Kualitas.zip` | Arsip laporan, testcase, screenshot, log, raw data, dan skrip; tanpa kredensial akun |
 | **Jurnal Referensi** | `references/` | 3 berkas PDF jurnal terakreditasi |
 
 ---
@@ -39,10 +42,11 @@ Arsip ini berisi seluruh berkas pengujian kualitas perangkat lunak DigiPay berba
   $$P = \left( \frac{f}{N} \right) \times 100\%$$
   Menghasilkan skor $P = 91,88\%$ (**Sangat Baik / Valid**) sehingga sistem dinyatakan layak rilis.
 - **Pemilihan Tools:** Apache JMeter untuk *Performance & Load Testing*, Google Lighthouse untuk *Automated Web Quality Audit*.
+- **Hasil lingkungan ngrok:** JMeter 25 VU menghasilkan 3.359 sampel utama, mean 131,79 ms, P95 255 ms, throughput 37,32 req/s, dan sample success 100%. Lighthouse median Performance 95/100 pada landing dan login; median LCP masing-masing 2.299,54 ms dan 2.295,34 ms.
 
 ### 2. Standarisasi Model Pengujian (ISO/IEC/IEEE 29119 & ISO/IEC 25010)
 - **Matriks Transformasi Kualitas:** Memetakan karakteristik *Performance Efficiency* (Time Behavior, Throughput), *Reliability*, *Usability*, dan *Functional Correctness* ke dalam ambang batas kelulusan kuantitatif (*Pass/Fail Threshold*).
-- Seluruh endpoint memenuhi kriteria kelulusan (rata-rata response time $< 2000\text{ ms}$, error rate $\le 1\%$, Lighthouse Performance $\ge 85$).
+- Pada skenario ngrok yang dijalankan, endpoint autentikasi memenuhi ambang mean response time $< 2000\text{ ms}$ dan sample success 100%; kedua halaman Lighthouse memenuhi Performance $\ge 85$ dan LCP $\le 2500\text{ ms}$.
 
 ### 3. Pengujian Kinerja dan Seni Debugging Terstruktur
 - **Dimensi Pengujian Kinerja:** Menerapkan *Timing Testing*, *Stress Testing*, *Volume Testing*, dan *Quality/Reliability Testing*.

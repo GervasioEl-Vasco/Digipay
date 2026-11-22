@@ -19,6 +19,9 @@
 - [x] **Tiga Berkas PDF Jurnal Referensi:** `references/` (KHARISMA Tech, JIITUJ, JUSTIN)
 - [x] **Bukti Tangkapan Layar Pengujian:** `evidence/screenshots/` (Dashboard JMeter 10/25/50 VU + Lighthouse)
 - [x] **Laporan dan Mentah Audit Google Lighthouse:** `lighthouse/` (10 JSON report, CSV summary)
+- [x] **Hasil Pengujian Ngrok:** `raw-data/load-test-authenticated-ngrok-25vu-90s.jtl` dan `jmeter-authenticated-ngrok-25vu-90s-report/`
+- [x] **Lima Audit Lighthouse per Halaman:** `lighthouse/ngrok-2026-11-23/`
+- [x] **Screenshot dan Log Eksekusi:** `evidence/screenshots/ngrok-2026-11-23/` dan `ngrok-test-execution-log.txt`
 
 ## Keselarasan Model Pengujian terhadap Materi Kuliah
 
@@ -26,7 +29,7 @@
 | :--- | :--- | :--- |
 | **User Acceptance Testing (UAT)** | Penerapan 4 fase siklus UAT & validasi kebutuhan bisnis transaksi finansial | Dokumen Standarisasi & Laporan PDF |
 | **Validasi Ahli (Formula P)** | Perhitungan kuantitatif $P = (f/N) \times 100\% = 91,88\%$ (Kategori Sangat Baik/Valid) | Bab 1 Laporan Standarisasi |
-| **Tools Automation Testing** | Apache JMeter 5.6.3 (Load/Stress Testing) dan Google Lighthouse 13.5.0 | Raw data CSV & Test Plan JMX |
+| **Tools Automation Testing** | Apache JMeter 5.6.3 (Load/Stress Testing) dan Google Lighthouse 13.6.0 | Raw data JTL/JSON & Test Plan JMX |
 | **Model Mutu ISO/IEC 25010** | Matriks kuantitatif *Performance Efficiency* (latency, throughput) & *Usability* | Tabel 1 Matriks Kualitas ISO 25010 |
 | **Standarisasi ISO 29119** | Standarisasi Test Plan, Test Case, dan Bug/Incident Reporting | Test Plan JMX & README |
 | **Kategori Performance Testing** | Timing, Stress (10–50 VU), Volume (9.625 req), dan Reliability | Raw data load test |

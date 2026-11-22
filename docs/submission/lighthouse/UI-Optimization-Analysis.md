@@ -125,20 +125,20 @@ Tapi **tidak** berfokus pada:
 
 Oleh karena itu, hasil load testing JMeter akan **hampir sama** sebelum dan sesudah perubahan UI.
 
-## Hasil Retest Aktual - 22 November 2026
+## Hasil Pengujian Lighthouse melalui Ngrok — 23 November 2026
 
-Lima audit ulang Lighthouse dijalankan melalui URL ngrok resmi:
+Lighthouse 13.6.0 dijalankan lima kali pada setiap URL. Header `ngrok-skip-browser-warning` digunakan agar browser mengaudit halaman DigiPay, bukan halaman interstitial ngrok:
 
 | Halaman | Performance median | LCP median | CLS median | TBT median | Status ambang LCP |
 |---------|--------------------|------------|------------|------------|-------------------|
-| Landing `/` | 98/100 | 1.582,97 ms | 0,01534 | 10,5 ms | LULUS (< 2.500 ms) |
-| Login `/login` | 99/100 | 1.584,02 ms | 0,01534 | 2,5 ms | LULUS (< 2.500 ms) |
+| Landing `/` | 95/100 | 2.299,54 ms | 0 | 0 ms | LULUS (≤ 2.500 ms) |
+| Login `/login` | 95/100 | 2.295,34 ms | 0 | 0 ms | LULUS (≤ 2.500 ms) |
 
-Perbandingan dengan hasil baseline sebelum optimasi:
+Perbandingan dengan pengukuran awal:
 
-| Halaman | Performance lama | Performance retest | LCP lama | LCP retest |
+| Halaman | Performance awal | Performance 23 Nov | LCP awal | LCP 23 Nov |
 |---------|------------------|--------------------|----------|------------|
-| Landing | 91/100 | 98/100 | 2.809,28 ms | 1.582,97 ms |
-| Login | 92/100 | 99/100 | 2.654,01 ms | 1.584,02 ms |
+| Landing | 91/100 | 95/100 | 2.809,28 ms | 2.299,54 ms |
+| Login | 92/100 | 95/100 | 2.654,01 ms | 2.295,34 ms |
 
-Hasil retest menunjukkan DEF-01 dan DEF-02 telah memenuhi kriteria penerimaan. Bukti JSON dan ringkasan tersedia di `lighthouse/retest/`.
+Hasil pengujian melalui ngrok memenuhi ambang LCP 2.500 ms untuk kedua halaman. Bukti lima run dan ringkasan tersedia di `lighthouse/ngrok-2026-11-23/`.
