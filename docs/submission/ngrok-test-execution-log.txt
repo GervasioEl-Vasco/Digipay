@@ -21,8 +21,9 @@ FUNCTIONAL ROUTE COVERAGE
 JMETER — AUTHENTICATED LOAD
 Tool: Apache JMeter 5.6.3
 Configuration: 25 VU, 10-second ramp-up, 90-second duration.
-Command:
-jmeter -n -t digipay-authenticated-load-test.jmx -Jthreads=25 -Jrampup=10 -Jduration=90 -Jhost=strife-wistful-frosting.ngrok-free.dev -Jport=443 -Jprotocol=https -l load-test-authenticated-ngrok-25vu-90s.jtl -e -o jmeter-authenticated-ngrok-25vu-90s-report
+Run from the repository root:
+cd docs/submission/jmeter
+jmeter -n -t plans/digipay-authenticated-load-test.jmx -Jthreads=25 -Jrampup=10 -Jduration=90 -Jhost=strife-wistful-frosting.ngrok-free.dev -Jport=443 -Jprotocol=https -l results/authenticated/ngrok-2026-11-23/load-test-authenticated-ngrok-25vu-90s.jtl -e -o reports/ngrok-authenticated-25vu-90s
 
 - Top-level samples: 3,359
 - Total samples including redirect sub-samples: 4,493
@@ -35,14 +36,14 @@ jmeter -n -t digipay-authenticated-load-test.jmx -Jthreads=25 -Jrampup=10 -Jdura
 - HTTP response codes: 3,926 x 200 and 567 x 302
 - Login final response: HTTP 200 after following its 302 redirect.
 - Authenticated JMeter pages: dashboard, history, payment, profile, top-up, and transfer; all returned HTTP 200.
-- Raw JTL and HTML report: docs/submission/raw-data/load-test-authenticated-ngrok-25vu-90s.jtl and docs/submission/raw-data/jmeter-authenticated-ngrok-25vu-90s-report/
-- JMeter dashboard screenshot: docs/submission/evidence/screenshots/ngrok-2026-11-23/jmeter-report.png
-- Complete JMeter authenticated sampler table (login, dashboard, history, payment, profile, top-up, transfer), split across two readable images: docs/submission/evidence/screenshots/ngrok-2026-11-23/jmeter-authenticated-route-statistics-1.png and jmeter-authenticated-route-statistics-2.png
-- Additional JMeter load-scenario screenshots (10 VU/30 s, 25 VU/60 s, 50 VU/90 s): docs/submission/evidence/screenshots/01-jmeter-dashboard-10vu.png, 02-jmeter-dashboard-25vu.png, and 03-jmeter-dashboard-50vu.png
+- Raw JTL and HTML report: docs/submission/jmeter/results/authenticated/ngrok-2026-11-23/ and docs/submission/jmeter/reports/ngrok-authenticated-25vu-90s/
+- JMeter dashboard screenshot: docs/submission/jmeter/evidence/screenshots/authenticated-ngrok-25vu-90s-dashboard.png
+- Complete JMeter authenticated sampler table (login, dashboard, history, payment, profile, top-up, transfer), split across two readable images: docs/submission/jmeter/evidence/screenshots/jmeter-authenticated-route-statistics-1.png and jmeter-authenticated-route-statistics-2.png
+- Additional JMeter load-scenario screenshots (10 VU/30 s, 25 VU/60 s, 50 VU/90 s): docs/submission/jmeter/evidence/screenshots/public-10vu-30s.png, public-25vu-60s.png, and public-50vu-90s.png
 
 LIGHTHOUSE — ALL UI PAGES
 Tool: Google Lighthouse 13.6.0 with headless Chromium.
-The host-scoped extension at docs/submission/raw-data/ngrok-lighthouse-header-extension/ adds ngrok-skip-browser-warning only to requests for the ngrok host. This avoids applying the custom header to third-party assets.
+The host-scoped extension at docs/submission/lighthouse/tools/ngrok-header-extension/ adds ngrok-skip-browser-warning only to requests for the ngrok host. This avoids applying the custom header to third-party assets.
 All ten page audits resolved to their intended DigiPay URL. Browser console errors: 0.
 
 Page medians (scores are out of 100; LCP in ms):
@@ -63,15 +64,15 @@ Observed five-run LCP ranges (ms): landing 2384–2669; login 2168–2668; dashb
 Separate individual Lighthouse HTML report captures, not part of the five-run medians:
 - Landing: Performance 70, LCP 3.9 s.
 - Login: Performance 90, LCP 2.7 s.
-- HTML and PNG evidence: docs/submission/evidence/screenshots/ngrok-2026-11-23/
+- HTML and PNG evidence: docs/submission/lighthouse/evidence/single-run-captures/
 
 Acceptance observations:
 - Performance score >= 85: met by all ten page medians.
 - LCP <= 2500 ms: exceeded on dashboard, transfer, bill payment, and admin dashboard.
 - CLS <= 0.1: met by all measured pages.
 - Profile Accessibility score: 77; findings include missing labels on inputs, heading order, and contrast. Payment and admin dashboard also have heading-order and contrast findings.
-- All raw JSON, repeated-run medians, and screenshots are stored in docs/submission/lighthouse/route-coverage-ngrok-2026-11-23/ and docs/submission/evidence/screenshots/route-coverage-ngrok-2026-11-23/.
-- Lighthouse result-report screenshots for all ten UI pages are in docs/submission/evidence/screenshots/lighthouse-route-reports-ngrok-2026-11-23/. Each image renders one stored Lighthouse JSON run nearest to the route's median LCP; the images are representative single runs, while medians are reported separately.
+- All raw JSON and repeated-run medians are stored in docs/submission/lighthouse/route-coverage-ngrok-2026-11-23/; page screenshots are in docs/submission/lighthouse/evidence/page-screenshots/.
+- Lighthouse result-report screenshots for all ten UI pages are in docs/submission/lighthouse/evidence/report-screenshots/. Each image renders one stored Lighthouse JSON run nearest to the route's median LCP; the images are representative single runs, while medians are reported separately.
 - Landing/login five-run summary: docs/submission/lighthouse/ngrok-2026-11-23/summary.json.
 
 No valid balance-changing transaction or profile update was performed. Findings above are recorded for follow-up; this execution changed no wallet balance or profile data.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import pandas as pd
-import sys
+from pathlib import Path
 
 def analyze_auth_csv(file_path):
     """Analyze authenticated load test CSV results"""
@@ -58,10 +58,11 @@ def analyze_auth_csv(file_path):
     }
 
 if __name__ == '__main__':
+    results_dir = Path(__file__).resolve().parents[1] / 'results' / 'authenticated' / 'historical'
     files = [
-        'docs/submission/raw-data/load-test-auth-5vu-30s.csv',
-        'docs/submission/raw-data/load-test-auth-10vu-60s.csv',
-        'docs/submission/raw-data/load-test-auth-25vu-90s.csv'
+        results_dir / 'load-test-auth-5vu-30s.csv',
+        results_dir / 'load-test-auth-10vu-60s.csv',
+        results_dir / 'load-test-auth-25vu-90s.csv'
     ]
 
     all_results = []
@@ -78,7 +79,7 @@ if __name__ == '__main__':
         print("AUTHENTICATED LOAD TEST SUMMARY COMPARISON")
         print(f"{'='*60}")
         comparison = pd.DataFrame([{
-            'Test': r['file'].split('/')[-1],
+            'Test': r['file'].name,
             'Total Requests': r['total_requests'],
             'Login Requests': r['login_count'],
             'Success Rate (%)': r['success_rate'],

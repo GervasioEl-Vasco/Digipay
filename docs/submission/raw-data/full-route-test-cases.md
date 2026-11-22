@@ -8,7 +8,7 @@
 
 The test account CSV is a local prerequisite and is intentionally not included in the submission archive. The script prints account roles and HTTP results only; it does not print passwords.
 
-Lighthouse page audits use the host-scoped extension in `ngrok-lighthouse-header-extension/`. It adds ngrok's browser-warning bypass only to DigiPay requests, leaving third-party asset requests untouched.
+Lighthouse page audits use the host-scoped extension in `../lighthouse/tools/ngrok-header-extension/`. It adds ngrok's browser-warning bypass only to DigiPay requests, leaving third-party asset requests untouched.
 
 ## Scope and Safety
 
@@ -64,16 +64,16 @@ The screenshots below show the actual DigiPay pages captured during Lighthouse a
 
 | Page | Screenshot |
 |---|---|
-| Landing | `../evidence/screenshots/route-coverage-ngrok-2026-11-23/landing.jpg` |
-| Login | `../evidence/screenshots/route-coverage-ngrok-2026-11-23/login.jpg` |
-| Registration | `../evidence/screenshots/route-coverage-ngrok-2026-11-23/register.jpg` |
-| User dashboard | `../evidence/screenshots/route-coverage-ngrok-2026-11-23/user-dashboard.jpg` |
-| Top-up | `../evidence/screenshots/route-coverage-ngrok-2026-11-23/user-topup.jpg` |
-| Transfer | `../evidence/screenshots/route-coverage-ngrok-2026-11-23/user-transfer.jpg` |
-| Bill payment | `../evidence/screenshots/route-coverage-ngrok-2026-11-23/user-payment.jpg` |
-| Transaction history | `../evidence/screenshots/route-coverage-ngrok-2026-11-23/user-history.jpg` |
-| Profile | `../evidence/screenshots/route-coverage-ngrok-2026-11-23/user-profile.jpg` |
-| Admin dashboard | `../evidence/screenshots/route-coverage-ngrok-2026-11-23/admin-dashboard.jpg` |
+| Landing | `../lighthouse/evidence/page-screenshots/landing.jpg` |
+| Login | `../lighthouse/evidence/page-screenshots/login.jpg` |
+| Registration | `../lighthouse/evidence/page-screenshots/register.jpg` |
+| User dashboard | `../lighthouse/evidence/page-screenshots/user-dashboard.jpg` |
+| Top-up | `../lighthouse/evidence/page-screenshots/user-topup.jpg` |
+| Transfer | `../lighthouse/evidence/page-screenshots/user-transfer.jpg` |
+| Bill payment | `../lighthouse/evidence/page-screenshots/user-payment.jpg` |
+| Transaction history | `../lighthouse/evidence/page-screenshots/user-history.jpg` |
+| Profile | `../lighthouse/evidence/page-screenshots/user-profile.jpg` |
+| Admin dashboard | `../lighthouse/evidence/page-screenshots/admin-dashboard.jpg` |
 
 ## Lighthouse Results and Findings
 
@@ -96,7 +96,7 @@ All pages meet the Lighthouse Performance threshold of 85 and the CLS threshold 
 
 The five-run median on top-up is 2,473.11 ms LCP, close to the 2,500 ms boundary. All ten audits recorded zero browser console errors. The SEO score is 45 on this ngrok-hosted run; the raw reports include the underlying crawlability/metadata checks. SEO was not an acceptance threshold for this wallet UI.
 
-Run-to-run LCP ranges (five-run routes, rounded to milliseconds): Landing 2,384–2,669; Login 2,168–2,668; Dashboard 2,557–2,748; Top-up 2,300–2,804; Transfer 2,457–2,786; Payment 2,677–6,352; Profile 2,210–2,553; Admin dashboard 2,333–3,384. Separate Lighthouse HTML report captures are individual runs, not part of these medians: Landing recorded Performance 70/LCP 3,900 ms and Login Performance 90/LCP 2,700 ms. Those captures demonstrate additional variability and are retained as HTML/PNG evidence in `../evidence/screenshots/ngrok-2026-11-23/`.
+Run-to-run LCP ranges (five-run routes, rounded to milliseconds): Landing 2,384–2,669; Login 2,168–2,668; Dashboard 2,557–2,748; Top-up 2,300–2,804; Transfer 2,457–2,786; Payment 2,677–6,352; Profile 2,210–2,553; Admin dashboard 2,333–3,384. Separate Lighthouse HTML report captures are individual runs, not part of these medians: Landing recorded Performance 70/LCP 3,900 ms and Login Performance 90/LCP 2,700 ms. Those captures demonstrate additional variability and are retained as HTML/PNG evidence in `../lighthouse/evidence/single-run-captures/`.
 
 ## Tool Result Screenshots
 
@@ -106,27 +106,27 @@ These are screenshots of Apache JMeter-generated HTML result dashboards and offi
 
 | Test scenario | Screenshot evidence |
 |---|---|
-| Public GET load, 10 VU / 30 seconds | `../evidence/screenshots/01-jmeter-dashboard-10vu.png` |
-| Public GET load, 25 VU / 60 seconds | `../evidence/screenshots/02-jmeter-dashboard-25vu.png` |
-| Public GET load, 50 VU / 90 seconds | `../evidence/screenshots/03-jmeter-dashboard-50vu.png` |
-| Authenticated ngrok load, 25 VU / 90 seconds | `../evidence/screenshots/ngrok-2026-11-23/jmeter-report.png` |
-| Full sampler breakdown from authenticated ngrok run; route metrics, first half | `../evidence/screenshots/ngrok-2026-11-23/jmeter-authenticated-route-statistics-1.png` |
-| Full sampler breakdown from authenticated ngrok run; route metrics, second half | `../evidence/screenshots/ngrok-2026-11-23/jmeter-authenticated-route-statistics-2.png` |
+| Public GET load, 10 VU / 30 seconds | `../jmeter/evidence/screenshots/public-10vu-30s.png` |
+| Public GET load, 25 VU / 60 seconds | `../jmeter/evidence/screenshots/public-25vu-60s.png` |
+| Public GET load, 50 VU / 90 seconds | `../jmeter/evidence/screenshots/public-50vu-90s.png` |
+| Authenticated ngrok load, 25 VU / 90 seconds | `../jmeter/evidence/screenshots/authenticated-ngrok-25vu-90s-dashboard.png` |
+| Full sampler breakdown from authenticated ngrok run; route metrics, first half | `../jmeter/evidence/screenshots/jmeter-authenticated-route-statistics-1.png` |
+| Full sampler breakdown from authenticated ngrok run; route metrics, second half | `../jmeter/evidence/screenshots/jmeter-authenticated-route-statistics-2.png` |
 
 ### Lighthouse report per UI page
 
 | Page / test | Lighthouse report screenshot |
 |---|---|
-| Landing | `../evidence/screenshots/lighthouse-route-reports-ngrok-2026-11-23/landing-lighthouse-run-2.png` |
-| Login | `../evidence/screenshots/lighthouse-route-reports-ngrok-2026-11-23/login-lighthouse-run-3.png` |
-| Registration | `../evidence/screenshots/lighthouse-route-reports-ngrok-2026-11-23/register-lighthouse-run-1.png` |
-| User dashboard | `../evidence/screenshots/lighthouse-route-reports-ngrok-2026-11-23/user-dashboard-lighthouse-run-5.png` |
-| Top-up | `../evidence/screenshots/lighthouse-route-reports-ngrok-2026-11-23/user-topup-lighthouse-run-3.png` |
-| Transfer | `../evidence/screenshots/lighthouse-route-reports-ngrok-2026-11-23/user-transfer-lighthouse-run-3.png` |
-| Bill payment | `../evidence/screenshots/lighthouse-route-reports-ngrok-2026-11-23/user-payment-lighthouse-run-4.png` |
-| Transaction history | `../evidence/screenshots/lighthouse-route-reports-ngrok-2026-11-23/user-history-lighthouse-run-1.png` |
-| Profile | `../evidence/screenshots/lighthouse-route-reports-ngrok-2026-11-23/user-profile-lighthouse-run-5.png` |
-| Admin dashboard | `../evidence/screenshots/lighthouse-route-reports-ngrok-2026-11-23/admin-dashboard-lighthouse-run-4.png` |
+| Landing | `../lighthouse/evidence/report-screenshots/landing-lighthouse-run-2.png` |
+| Login | `../lighthouse/evidence/report-screenshots/login-lighthouse-run-3.png` |
+| Registration | `../lighthouse/evidence/report-screenshots/register-lighthouse-run-1.png` |
+| User dashboard | `../lighthouse/evidence/report-screenshots/user-dashboard-lighthouse-run-5.png` |
+| Top-up | `../lighthouse/evidence/report-screenshots/user-topup-lighthouse-run-3.png` |
+| Transfer | `../lighthouse/evidence/report-screenshots/user-transfer-lighthouse-run-3.png` |
+| Bill payment | `../lighthouse/evidence/report-screenshots/user-payment-lighthouse-run-4.png` |
+| Transaction history | `../lighthouse/evidence/report-screenshots/user-history-lighthouse-run-1.png` |
+| Profile | `../lighthouse/evidence/report-screenshots/user-profile-lighthouse-run-5.png` |
+| Admin dashboard | `../lighthouse/evidence/report-screenshots/admin-dashboard-lighthouse-run-4.png` |
 
 ## Reproduction
 

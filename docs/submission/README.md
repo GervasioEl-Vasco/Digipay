@@ -21,17 +21,17 @@ Arsip ini berisi seluruh berkas pengujian kualitas perangkat lunak DigiPay berba
 | **Draft Jurnal JUTIF** | `pdf/Draft-Jurnal-JUTIF-Kelompok 5.pdf` | Draft publikasi ilmiah format JUTIF 2 kolom standar IEEE/ISO |
 | **Laporan Hasil Pengolahan Data** | `pdf/Laporan-Pengolahan-Data.pdf` | Laporan grafik, tabel, dan analisis komparatif performa |
 | **Workbook Pengolahan (Excel)** | `pengolahan-data-digipay.xlsx` | Sheet rekap metrik JMeter, Lighthouse, dan statistik per endpoint |
-| **Raw Data Load Testing Publik** | `raw-data/jmeter-pilot-10vu-30s.csv`<br>`raw-data/jmeter-25vu-60s.csv`<br>`raw-data/jmeter-50vu-90s.csv` | Log mentah respons JMeter untuk endpoint GET publik (/, /login, /up) |
-| **Raw Data Load Testing Authenticated** | `raw-data/load-test-auth-5vu-30s.csv`<br>`raw-data/load-test-auth-10vu-60s.csv`<br>`raw-data/load-test-auth-25vu-90s.csv` | Log mentah respons JMeter untuk rute terautentikasi (/dashboard, /transfer, dll.) |
-| **Test Plan JMeter (JMX)** | `raw-data/digipay-readonly-load-test.jmx`<br>`raw-data/digipay-authenticated-load-test.jmx` | Skrip eksekusi otomasi JMeter |
-| **Bypass Ngrok untuk Audit Browser** | `raw-data/ngrok-lighthouse-header-extension/` | Header hanya ditambahkan pada request ke host ngrok; tidak mengganggu request aset pihak ketiga |
-| **Hasil Pengujian Ngrok** | `raw-data/load-test-authenticated-ngrok-25vu-90s.jtl`<br>`raw-data/jmeter-authenticated-ngrok-25vu-90s-report/` | Hasil JMeter 25 VU/90 detik, HTTP 200/302, sample success 100% |
-| **Bukti hasil JMeter per skenario dan route** | `evidence/screenshots/01-jmeter-dashboard-10vu.png`<br>`02-jmeter-dashboard-25vu.png`<br>`03-jmeter-dashboard-50vu.png`<br>`ngrok-2026-11-23/jmeter-authenticated-route-statistics-1.png`<br>`jmeter-authenticated-route-statistics-2.png` | Screenshot dashboard JMeter untuk beban publik dan tabel sampler lengkap authenticated (login, dashboard, top-up, transfer, pembayaran, riwayat, profil) |
-| **Raw Data Google Lighthouse** | `lighthouse/ngrok-2026-11-23/` | Lima audit bersih untuk landing/login dan ringkasan median; audit 10 halaman ada di folder route coverage |
+| **Artefak JMeter** | `jmeter/` | Folder khusus berisi plans, skrip analisis, hasil, report HTML, log, dan screenshot JMeter; ringkasan ada di `jmeter/RESULTS.md` |
+| **Test Plan JMeter (JMX)** | `jmeter/plans/` | Workload GET publik dan authenticated yang aman dibaca |
+| **Hasil JMeter publik** | `jmeter/results/public/` | Hasil historis skenario GET publik; data lama ditandai `historical/` |
+| **Hasil JMeter authenticated via ngrok** | `jmeter/results/authenticated/ngrok-2026-11-23/` | JTL dan ringkasan run 25 VU/90 detik; 3.359 sampel utama, sample success 100% |
+| **Report dan bukti JMeter** | `jmeter/reports/`<br>`jmeter/evidence/screenshots/` | Report HTML dan screenshot skenario publik serta breakdown sampler authenticated |
+| **Artefak Lighthouse** | `lighthouse/` | JSON audit, ringkasan, ekstensi ngrok, dan bukti screenshot terpisah dari JMeter |
+| **Bypass Ngrok untuk Audit Browser** | `lighthouse/tools/ngrok-header-extension/` | Header hanya ditambahkan pada request ke host ngrok; tidak mengganggu request aset pihak ketiga |
+| **Raw Data Google Lighthouse** | `lighthouse/ngrok-2026-11-23/`<br>`lighthouse/route-coverage-ngrok-2026-11-23/` | Lima audit landing/login dan audit sepuluh halaman, termasuk summary CSV |
 | **Cakupan Semua Route** | `raw-data/full-route-test-cases.md`<br>`raw-data/functional-route-smoke.sh`<br>`raw-data/functional-route-smoke-ngrok.csv` | 33 skenario untuk route publik, user, admin, storage, validasi form, dan sesi |
-| **Audit Semua Halaman UI** | `lighthouse/route-coverage-ngrok-2026-11-23/` | Audit Lighthouse per halaman untuk landing, autentikasi, semua modul user, dan admin |
-| **Screenshot Semua Halaman UI** | `evidence/screenshots/route-coverage-ngrok-2026-11-23/` | 10 screenshot halaman DigiPay yang diaudit |
-| **Screenshot hasil Lighthouse per halaman** | `evidence/screenshots/lighthouse-route-reports-ngrok-2026-11-23/` | 10 screenshot report Lighthouse, masing-masing dipasangkan ke route UI; run representatif dipilih dari JSON mentah |
+| **Screenshot Semua Halaman UI** | `lighthouse/evidence/page-screenshots/` | 10 screenshot halaman DigiPay yang diaudit |
+| **Screenshot hasil Lighthouse per halaman** | `lighthouse/evidence/report-screenshots/` | 10 screenshot report Lighthouse, masing-masing dipasangkan ke route UI; run representatif dipilih dari JSON mentah |
 | **Log Eksekusi Pengujian** | `ngrok-test-execution-log.txt` | Perintah, konfigurasi, dan hasil tools |
 | **Paket Lampiran Pengujian** | `DigiPay-Paket-Pengujian-Kualitas.zip` | Arsip laporan, testcase, screenshot, log, raw data, dan skrip; tanpa kredensial akun |
 | **Jurnal Referensi** | `references/` | 3 berkas PDF jurnal terakreditasi |

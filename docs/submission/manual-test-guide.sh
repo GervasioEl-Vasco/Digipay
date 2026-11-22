@@ -12,51 +12,45 @@ echo "1. Pastikan Laravel server berjalan:"
 echo "   php artisan serve"
 echo ""
 
-echo "2. Testing dengan Lighthouse (Chrome DevTools):"
-echo "   a. Buka Chrome di http://127.0.0.1:8000"
-echo "   b. Tekan F12 untuk buka DevTools"
-echo "   c. Pilih tab Lighthouse (icon 🚀)"
-echo "   d. Klik 'Analyze page load'"
-echo "   e. Tunggu 30-60 detik"
+echo "2. Artefak Lighthouse yang sudah dijalankan:"
+echo "   docs/submission/lighthouse/"
+echo "   JSON, ringkasan, ekstensi ngrok, dan screenshot dipisahkan dalam folder masing-masing."
 echo ""
 
-echo "3. Testing dengan Lighthouse CLI:"
-echo "   npx lighthouse http://127.0.0.1:8000/ --output=json --output-html --output-path=./reports/landing"
-echo "   npx lighthouse http://127.0.0.1:8000/login --output=json --output-html --output-path=./reports/login"
+echo "3. Test plan JMeter:"
+echo "   docs/submission/jmeter/plans/digipay-readonly-load-test.jmx"
+echo "   docs/submission/jmeter/plans/digipay-authenticated-load-test.jmx"
 echo ""
 
 echo "4. Testing dengan JMeter (GUI):"
 echo "   a. Download JMeter dari https://jmeter.apache.org/download_jmeter.cgi"
-echo "   b. Extract dan jalankan: cd apache-jmeter-5.x/bin && ./jmeter"
-echo "   c. Buka test plan: docs/submission/raw-data/digipay-readonly-load-test.jmx"
+echo "   b. Jalankan JMeter dengan working directory docs/submission/jmeter"
+echo "   c. Buka salah satu test plan dari docs/submission/jmeter/plans/"
 echo "   d. Klik Start (▶️)"
 echo "   e. Lihat hasil di View Results Tree"
 echo ""
-
-echo "5. Testing dengan JMeter (CLI):"
-echo "   cd docs/submission/raw-data"
-echo "   jmeter -n -t digipay-readonly-load-test.jmx -l results.jtl -e -o report/"
+echo "   Test plan authenticated membutuhkan raw-data/user-credentials.csv lokal (username,password)."
+echo "   Jangan masukkan kredensial asli ke arsip submission."
 echo ""
 
-echo "6. Script yang sudah tersedia:"
-echo "   cd docs/submission/raw-data"
-echo "   bash load-test-actions.sh       # Load test publik"
-echo "   bash load-test-auth.sh          # Load test authenticated"
+echo "5. Testing dengan JMeter (CLI):"
+echo "   cd docs/submission/jmeter"
+echo "   jmeter -n -t plans/digipay-readonly-load-test.jmx -l results/public/manual-run.jtl -e -o reports/manual-run"
 echo ""
 
 echo "=========================================="
 echo "Test Plan yang tersedia:"
 echo "=========================================="
-ls -lh docs/submission/raw-data/*.jmx
+ls -lh docs/submission/jmeter/plans/*.jmx
 echo ""
 
 echo "=========================================="
 echo "Lighthouse reports yang tersedia:"
 echo "=========================================="
-ls -lh docs/submission/lighthouse/*.json
+find docs/submission/lighthouse -type f -name '*.json' -print
 echo ""
 
 echo "=========================================="
-echo "Raw data JMeter yang tersedia:"
+echo "Hasil JMeter yang tersedia:"
 echo "=========================================="
-ls -lh docs/submission/raw-data/*.csv
+find docs/submission/jmeter/results -type f -print

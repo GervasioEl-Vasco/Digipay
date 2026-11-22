@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import pandas as pd
-import sys
+from pathlib import Path
 
 def analyze_jmeter_csv(file_path):
     """Analyze JMeter CSV results"""
@@ -55,10 +55,11 @@ def analyze_jmeter_csv(file_path):
     }
 
 if __name__ == '__main__':
+    results_dir = Path(__file__).resolve().parents[1] / 'results' / 'public' / 'historical'
     files = [
-        'docs/submission/raw-data/jmeter-pilot-10vu-30s.csv',
-        'docs/submission/raw-data/jmeter-25vu-60s.csv',
-        'docs/submission/raw-data/jmeter-50vu-90s.csv'
+        results_dir / 'jmeter-pilot-10vu-30s.csv',
+        results_dir / 'jmeter-25vu-60s.csv',
+        results_dir / 'jmeter-50vu-90s.csv'
     ]
 
     all_results = []
@@ -75,7 +76,7 @@ if __name__ == '__main__':
         print("SUMMARY COMPARISON")
         print(f"{'='*60}")
         comparison = pd.DataFrame([{
-            'Test': r['file'].split('/')[-1],
+            'Test': r['file'].name,
             'Total Requests': r['total_requests'],
             'Success Rate (%)': r['success_rate'],
             'Avg Response (ms)': r['avg_response_time'],
