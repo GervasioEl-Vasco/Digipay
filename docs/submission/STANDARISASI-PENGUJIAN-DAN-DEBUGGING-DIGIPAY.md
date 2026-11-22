@@ -16,7 +16,7 @@
 Dalam pengembangan aplikasi dompet digital DigiPay berbasis Laravel, diterapkan pemisahan peran mutu secara terpadu:
 - **Jaminan Mutu (Quality Assurance - QA):** Berfokus pada proses dan prosedur. Memastikan setiap tahapan pengujian mengadopsi standar internasional (ISO/IEC/IEEE 29119 untuk tata kelola dokumentasi uji dan ISO/IEC 25010 untuk model kualitas perangkat lunak).
 - **Pengawasan Mutu (Quality Control - QC):** Berfokus pada kesesuaian produk terhadap spesifikasi terdokumentasi (*documented requirements*), memvalidasi kelayakan artefak, log hasil uji, dan keselarasan dokumen laporan.
-- **Pengujian (Testing):** Berfokus pada eksekusi program secara dinamis untuk mendeteksi cacat (*bug*), kegagalan fungsi, dan penurunan performa sistem menggunakan *automation testing tools* (Apache JMeter 5.6.3 dan Google Lighthouse 13.5.0).
+- **Pengujian (Testing):** Berfokus pada eksekusi program secara dinamis untuk mendeteksi cacat (*bug*), kegagalan fungsi, dan penurunan performa sistem menggunakan Apache JMeter 5.6.3, Google Lighthouse 13.6.0, serta skrip pemeriksaan route berbasis `curl`.
 
 ### 1.2 Siklus UAT pada DigiPay
 Siklus UAT DigiPay dirancang melalui 4 tahapan berurutan:
@@ -72,10 +72,12 @@ Berdasarkan workshop penyusunan matriks kualitas (4 langkah), modul utama **Tran
 | **Performance Efficiency** | *Time Behavior* | Latency / Average Response Time server | Rata-rata $< 2000\text{ ms}$ (Target optimal $< 500\text{ ms}$) | Pengujian ngrok 25 VU: mean 131,79 ms; dashboard 119,00 ms | **PASS** |
 | **Performance Efficiency** | *Capacity & Throughput* | Kemampuan menangani concurrent user dan throughput | Throughput $> 20\text{ req/s}$, tanpa error pada beban puncak | Pengujian ngrok 25 VU: 37,32 req/s; sample success 100% | **PASS** |
 | **Reliability** | *Availability & Fault Tolerance* | Persentase *success rate* dan ketiadaan fatal server crash | *Success Rate* $\ge 99,00\%$ (Error $\le 1\%$) | Pengujian ngrok: JMeter sample success 100%; HTTP 200/302 | **PASS** |
-| **Usability** | *Accessibility & Learnability* | Skor Google Lighthouse Performance & Best Practices | Skor Lighthouse $\ge 85$ | Lighthouse ngrok: Landing 95 \| Login 95<br>TBT median 0 ms | **PASS** |
-| **Usability** | *User Interface Responsiveness* | Largest Contentful Paint (LCP) & Cumulative Layout Shift (CLS) | $\text{LCP} \le 2500\text{ ms}$<br>$\text{CLS} \le 0,1$ | Lighthouse ngrok LCP: 2.299,54–2.295,34 ms<br>CLS median: 0 | **PASS** |
-| **Functional Suitability** | *Functional Correctness* | Persentase keberhasilan rute transaksi terautentikasi | 100% rute authenticated merespons status 200 OK | Status 200 OK pada 6 rute utama setelah login | **PASS** |
+| **Usability** | *Accessibility & Learnability* | Skor Google Lighthouse Performance & Accessibility | Performance $\ge 85$ | Performance median 91–96 pada 10 halaman; Accessibility profil 77 dan Lighthouse menunjukkan label input, urutan heading, serta kontras perlu diperbaiki | **PASS DENGAN TEMUAN** |
+| **Usability** | *User Interface Responsiveness* | Largest Contentful Paint (LCP) & Cumulative Layout Shift (CLS) | $\text{LCP} \le 2500\text{ ms}$<br>$\text{CLS} \le 0,1$ | LCP median 2.301–2.783 ms; dashboard, transfer, pembayaran, dan admin melampaui batas. CLS median 0 pada semua halaman | **PARTIAL** |
+| **Functional Suitability** | *Functional Correctness* | Cakupan route/method, otorisasi, validasi input, dan sesi | Seluruh route terdaftar diuji; semua skenario validasi aman lulus | 33 skenario mencakup route publik, user, admin, storage, dan seluruh form; 33/33 lulus | **PASS** |
 | **Security** | *Authenticity & Session Integrity* | Konfigurasi pemisahan cookie session per VU | Cookie terpisah per thread; validasi lintas-akun perlu bukti tambahan | Cookie Manager JMeter dikonfigurasi per thread | **PASS BERSYARAT** |
+
+Pengujian aksi transaksi memakai input invalid yang berhenti pada validasi. Transaksi top-up/transfer/pembayaran yang sukses, perubahan profil sukses, dan upload bertanda tangan tidak dijalankan pada database/storage aktif karena akan mengubah data. Detail kasus dan batasan tercatat pada `raw-data/full-route-test-cases.md`.
 
 ---
 
@@ -128,11 +130,21 @@ Berdasarkan 8 dimensi non-fungsional performance testing:
 
 Pengujian menghasilkan 3.359 sampel top-level, mean 131,79 ms, median 109 ms, P95 255 ms, maksimum 732 ms, throughput 37,32 req/s. Seluruh 4.493 sampel termasuk redirect berhasil.
 
-#### Hasil Audit Antarmuka Google Lighthouse (Median 5 Run)
-| Halaman Uji | Performance Score | LCP (ms) | TBT (ms) | CLS | Evaluasi Mutu |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Landing Page (`/`) — ngrok 23 Nov | 95 | 2.299,54 | 0 | 0 | Lulus ambang |
-| Login Page (`/login`) — ngrok 23 Nov | 95 | 2.295,34 | 0 | 0 | Lulus ambang |
+#### Hasil Audit Antarmuka Google Lighthouse melalui Ngrok
+Skor Performance seluruh halaman memenuhi ambang ≥85. Audit dilakukan lima kali kecuali registration dan history (masing-masing satu kali); angka di bawah adalah median dari run yang tersedia. Target LCP ≤2.500 ms.
+
+| Halaman | Run | Performance | Accessibility | LCP (ms) | TBT (ms) | CLS | Evaluasi LCP |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| Landing (`/`) | 5 | 93 | 96 | 2.418,03 | 0 | 0 | Memenuhi |
+| Login (`/login`) | 5 | 95 | 97 | 2.402,62 | 0 | 0 | Memenuhi |
+| Registration (`/register`) | 1 | 95 | 97 | 2.301,04 | 0 | 0 | Memenuhi |
+| Dashboard (`/dashboard`) | 5 | 91 | 90 | 2.732,56 | 0 | 0 | Temuan terbuka |
+| Top-up (`/topup`) | 5 | 92 | 92 | 2.473,11 | 0 | 0 | Memenuhi |
+| Transfer (`/transfer`) | 5 | 91 | 92 | 2.590,37 | 0 | 0 | Temuan terbuka |
+| Pembayaran (`/payment`) | 5 | 91 | 87 | 2.782,66 | 0 | 0 | Temuan terbuka |
+| Riwayat (`/history`) | 1 | 96 | 95 | 2.312,67 | 0 | 0 | Memenuhi |
+| Profil (`/profile`) | 5 | 93 | 77 | 2.434,10 | 0 | 0 | Memenuhi; temuan aksesibilitas |
+| Dashboard admin (`/admin/dashboard`) | 5 | 92 | 87 | 2.592,54 | 0 | 0 | Temuan terbuka |
 
 ### 3.3 Analisis Anomali Kinerja
 Data pengujian awal 25 VU menunjukkan indikasi lonjakan kinerja:
@@ -163,8 +175,12 @@ Evaluasi koreksi bug menggunakan kerangka Van Vleck:
 Pengujian kualitas perangkat lunak DigiPay berbasis standar ISO/IEC 25010, tata kelola ISO/IEC/IEEE 29119, dan validasi ahli dengan Apache JMeter serta Google Lighthouse menyimpulkan:
 1. **Endpoint Publik:** Berkinerja luar biasa dengan efisiensi waktu 5,80–6,47 ms, throughput 36,38 req/s, dan 0% error (*Sangat Baik / Valid*).
 2. **Endpoint Terautentikasi:** Pengujian melalui ngrok pada 25 VU menghasilkan mean gabungan 131,79 ms, P95 255 ms, maksimum 732 ms, throughput 37,32 req/s, dan sample success 100%.
-3. **Antarmuka (Lighthouse):** Median lima run melalui ngrok adalah Landing 95/100 dengan LCP 2.299,54 ms dan Login 95/100 dengan LCP 2.295,34 ms. Kedua halaman memenuhi ambang LCP 2.500 ms.
+3. **Antarmuka (Lighthouse):** Lima run melalui ngrok menggunakan header bypass yang dibatasi ke host aplikasi menghasilkan median Landing 93/100 dengan LCP 2.418,03 ms dan Login 95/100 dengan LCP 2.402,62 ms. Audit seluruh 10 halaman UI dan hasil terperinci per route ada pada `lighthouse/route-coverage-ngrok-2026-11-23/summary.csv`.
+4. **Cakupan Fungsional:** 33 skenario untuk 21 entri route/method—termasuk modul user, admin, storage, validasi, dan sesi—lulus. Aksi finansial/profil yang sukses tidak dikirim karena akan mengubah data aktif; batasan dan kasus terperinci tercatat pada `raw-data/full-route-test-cases.md`.
+5. **Temuan Terbuka:** LCP median pada dashboard (2.732,56 ms), transfer (2.590,37 ms), pembayaran (2.782,66 ms), dan dashboard admin (2.592,54 ms) melampaui target 2.500 ms. Accessibility profil bernilai 77; beberapa halaman juga memiliki masalah kontras dan urutan heading.
+   Capture individual terpisah menunjukkan variasi yang lebih lebar (Landing 70/3.900 ms; Login 90/2.700 ms), sehingga angka median tidak boleh dibaca sebagai jaminan batas maksimum tiap run.
 
 **Status Kelayakan Akhir:**
-> **LULUS UAT TAHAP PROGRES DENGAN CATATAN OPTIMASI**  
-> *(Sistem memenuhi ambang kinerja dan LCP pada lingkungan uji ngrok. Pengujian fungsional end-to-end dan keamanan lanjutan tetap diperlukan sebelum rilis produksi).*
+> **LULUS UAT TAHAP PROGRES DENGAN TEMUAN TERBUKA**
+>
+> *(Pengujian route, beban, dan audit antarmuka melalui ngrok telah dilaksanakan. Transaksi sukses pada database aktif dan audit keamanan menyeluruh tidak termasuk dalam cakupan; keduanya perlu dijalankan pada lingkungan staging sebelum rilis produksi).*

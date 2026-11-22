@@ -1,0 +1,74 @@
+{
+  "runs": [
+    {
+      "run": 1,
+      "performance": 93,
+      "accessibility": 92,
+      "bestPractices": 100,
+      "seo": 45,
+      "lcpMs": 2561.1505,
+      "cls": 0,
+      "tbtMs": 0,
+      "consoleErrors": 0,
+      "finalUrl": "https://strife-wistful-frosting.ngrok-free.dev/topup"
+    },
+    {
+      "run": 2,
+      "performance": 90,
+      "accessibility": 92,
+      "bestPractices": 100,
+      "seo": 45,
+      "lcpMs": 2803.8099999999995,
+      "cls": 0,
+      "tbtMs": 0,
+      "consoleErrors": 0,
+      "finalUrl": "https://strife-wistful-frosting.ngrok-free.dev/topup"
+    },
+    {
+      "run": 3,
+      "performance": 87,
+      "accessibility": 92,
+      "bestPractices": 100,
+      "seo": 45,
+      "lcpMs": 2473.110999999998,
+      "cls": 0,
+      "tbtMs": 0,
+      "consoleErrors": 0,
+      "finalUrl": "https://strife-wistful-frosting.ngrok-free.dev/topup"
+    },
+    {
+      "run": 4,
+      "performance": 92,
+      "accessibility": 92,
+      "bestPractices": 100,
+      "seo": 45,
+      "lcpMs": 2300.4484999999995,
+      "cls": 0,
+      "tbtMs": 0,
+      "consoleErrors": 0,
+      "finalUrl": "https://strife-wistful-frosting.ngrok-free.dev/topup"
+    },
+    {
+      "run": 5,
+      "performance": 94,
+      "accessibility": 92,
+      "bestPractices": 100,
+      "seo": 45,
+      "lcpMs": 2458.7525,
+      "cls": 0,
+      "tbtMs": 0,
+      "consoleErrors": 0,
+      "finalUrl": "https://strife-wistful-frosting.ngrok-free.dev/topup"
+    }
+  ],
+  "median": {
+    "performance": 92,
+    "accessibility": 92,
+    "bestPractices": 100,
+    "seo": 45,
+    "lcpMs": 2473.110999999998,
+    "cls": 0,
+    "tbtMs": 0,
+    "consoleErrors": 0
+  }
+}

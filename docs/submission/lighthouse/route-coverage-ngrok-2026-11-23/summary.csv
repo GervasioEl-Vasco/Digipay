@@ -1,0 +1,11 @@
+page,runs,performance,accessibility,best_practices,seo,lcp_ms,cls,tbt_ms,console_errors,final_url
+landing,5,0.93,0.96,1,0.45,2418.026499999999,0,0,0,https://strife-wistful-frosting.ngrok-free.dev/
+login,5,0.95,0.97,1,0.45,2402.6249999999995,0,0,0,https://strife-wistful-frosting.ngrok-free.dev/login
+register,1,0.95,0.97,1,0.45,2301.0430000000006,0,0,0,https://strife-wistful-frosting.ngrok-free.dev/register
+user-dashboard,5,0.91,0.9,1,0.45,2732.5585,0,0,0,https://strife-wistful-frosting.ngrok-free.dev/dashboard
+user-topup,5,0.92,0.92,1,0.45,2473.110999999998,0,0,0,https://strife-wistful-frosting.ngrok-free.dev/topup
+user-transfer,5,0.91,0.92,1,0.45,2590.3725,0,0,0,https://strife-wistful-frosting.ngrok-free.dev/transfer
+user-payment,5,0.91,0.87,1,0.45,2782.6592,0,0,0,https://strife-wistful-frosting.ngrok-free.dev/payment
+user-history,1,0.96,0.95,1,0.45,2312.6704999999997,0,0,0,https://strife-wistful-frosting.ngrok-free.dev/history
+user-profile,5,0.93,0.77,1,0.45,2434.096499999997,0,0,0,https://strife-wistful-frosting.ngrok-free.dev/profile
+admin-dashboard,5,0.92,0.87,1,0.45,2592.540000000001,0,0,0,https://strife-wistful-frosting.ngrok-free.dev/admin/dashboard

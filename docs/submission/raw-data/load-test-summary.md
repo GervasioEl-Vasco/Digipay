@@ -217,3 +217,15 @@ Artefak:
 - `load-test-authenticated-ngrok-25vu-90s.jtl`
 - `load-test-authenticated-ngrok-25vu-90s-summary.json`
 - `jmeter-authenticated-ngrok-25vu-90s-report/`
+
+## Cakupan Fungsional Seluruh Route — Ngrok
+
+Inventaris `php artisan route:list` berisi 21 entri route/method. Sebanyak 33 skenario dieksekusi melalui ngrok untuk landing, autentikasi/registrasi, endpoint kesehatan, storage, semua halaman user, semua halaman admin, kontrol akses, validasi input, dan logout. Hasilnya **33/33 lulus**.
+
+Request valid untuk top-up, transfer, pembayaran, perubahan profil, dan upload file tidak dikirim karena dapat mengubah data aktif. Skenario tersebut dibatasi pada validasi input tidak valid; lookup penerima menggunakan kasus invalid/tidak ditemukan. Rincian langkah dan kode respons ada pada `full-route-test-cases.md`; hasil mentah ada pada `functional-route-smoke-ngrok.csv`.
+
+Google Lighthouse juga dijalankan pada sepuluh halaman UI dengan sesi user/admin yang sesuai. Bukti per halaman, hasil mentah, dan screenshot tersedia pada:
+- `../lighthouse/route-coverage-ngrok-2026-11-23/`
+- `../evidence/screenshots/route-coverage-ngrok-2026-11-23/`
+
+Median LCP melebihi 2.500 ms pada `/dashboard` (2.732,56 ms), `/transfer` (2.590,37 ms), `/payment` (2.782,66 ms), dan `/admin/dashboard` (2.592,54 ms). Seluruh skor Performance median berada pada rentang 91–96; `/profile` memiliki Accessibility 77 akibat temuan label input, urutan heading, dan kontras.

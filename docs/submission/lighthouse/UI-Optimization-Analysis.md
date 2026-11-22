@@ -127,18 +127,19 @@ Oleh karena itu, hasil load testing JMeter akan **hampir sama** sebelum dan sesu
 
 ## Hasil Pengujian Lighthouse melalui Ngrok — 23 November 2026
 
-Lighthouse 13.6.0 dijalankan lima kali pada setiap URL. Header `ngrok-skip-browser-warning` digunakan agar browser mengaudit halaman DigiPay, bukan halaman interstitial ngrok:
+Lighthouse 13.6.0 dijalankan lima kali per URL bila tersedia; registration dan history masing-masing memiliki satu run. Header bypass dibatasi ke host ngrok agar browser mengaudit halaman DigiPay, bukan interstitial tunnel:
 
-| Halaman | Performance median | LCP median | CLS median | TBT median | Status ambang LCP |
-|---------|--------------------|------------|------------|------------|-------------------|
-| Landing `/` | 95/100 | 2.299,54 ms | 0 | 0 ms | LULUS (≤ 2.500 ms) |
-| Login `/login` | 95/100 | 2.295,34 ms | 0 | 0 ms | LULUS (≤ 2.500 ms) |
+| Halaman | Run | Performance | Accessibility | LCP median | CLS median | TBT median | Status LCP ≤2.500 ms |
+|---------|----:|------------:|--------------:|-----------:|-----------:|-----------:|----------------------|
+| Landing `/` | 5 | 93 | 96 | 2.418,03 ms | 0 | 0 ms | Memenuhi |
+| Login `/login` | 5 | 95 | 97 | 2.402,62 ms | 0 | 0 ms | Memenuhi |
+| Registration `/register` | 1 | 95 | 97 | 2.301,04 ms | 0 | 0 ms | Memenuhi |
+| Dashboard `/dashboard` | 5 | 91 | 90 | 2.732,56 ms | 0 | 0 ms | Temuan terbuka |
+| Top-up `/topup` | 5 | 92 | 92 | 2.473,11 ms | 0 | 0 ms | Memenuhi |
+| Transfer `/transfer` | 5 | 91 | 92 | 2.590,37 ms | 0 | 0 ms | Temuan terbuka |
+| Pembayaran `/payment` | 5 | 91 | 87 | 2.782,66 ms | 0 | 0 ms | Temuan terbuka |
+| Riwayat `/history` | 1 | 96 | 95 | 2.312,67 ms | 0 | 0 ms | Memenuhi |
+| Profil `/profile` | 5 | 93 | 77 | 2.434,10 ms | 0 | 0 ms | Memenuhi; temuan aksesibilitas |
+| Dashboard admin `/admin/dashboard` | 5 | 92 | 87 | 2.592,54 ms | 0 | 0 ms | Temuan terbuka |
 
-Perbandingan dengan pengukuran awal:
-
-| Halaman | Performance awal | Performance 23 Nov | LCP awal | LCP 23 Nov |
-|---------|------------------|--------------------|----------|------------|
-| Landing | 91/100 | 95/100 | 2.809,28 ms | 2.299,54 ms |
-| Login | 92/100 | 95/100 | 2.654,01 ms | 2.295,34 ms |
-
-Hasil pengujian melalui ngrok memenuhi ambang LCP 2.500 ms untuk kedua halaman. Bukti lima run dan ringkasan tersedia di `lighthouse/ngrok-2026-11-23/`.
+Semua halaman memenuhi target Performance ≥85, tetapi empat halaman melampaui target LCP. Nilai Accessibility profil 77 dan audit pembayaran/admin juga menunjukkan temuan heading/kontras. Pengukuran awal yang tercantum pada bagian historis dokumen ini tidak dipakai sebagai pembanding langsung karena tidak memakai metode audit ngrok terisolasi yang sama. Data mentah, variasi antar-run, dan screenshot seluruh halaman tersedia di `lighthouse/route-coverage-ngrok-2026-11-23/` dan `evidence/screenshots/route-coverage-ngrok-2026-11-23/`; lima run landing/login ada di `lighthouse/ngrok-2026-11-23/`.

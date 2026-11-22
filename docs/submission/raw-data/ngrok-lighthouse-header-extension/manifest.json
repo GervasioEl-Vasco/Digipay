@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "DigiPay ngrok audit header",
+  "version": "1.0.0",
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": ["https://strife-wistful-frosting.ngrok-free.dev/*"],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ngrok_header",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}
