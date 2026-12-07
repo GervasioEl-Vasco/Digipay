@@ -21,9 +21,11 @@ Dalam pengembangan aplikasi dompet digital DigiPay berbasis Laravel, diterapkan 
 ### 1.2 Siklus UAT pada DigiPay
 Siklus UAT DigiPay dirancang melalui 4 tahapan berurutan:
 1. **UAT Planning:** Mendefinisikan dasar pengujian (*Test Basis*), menyusun *User Stories* (misal: "Sebagai pengguna, saya dapat melakukan pengecekan saldo, transfer dana, dan top up dengan latensi di bawah 2 detik"), serta menentukan estimasi beban concurrent user.
-2. **Scenario & Prep:** Menyiapkan skenario formal transaksi publik dan terautentikasi, menyiapkan kredensial uji (`user-credentials.csv`), dan mengonfigurasi *UAT test environment* (PHP 8.5, SQLite/MySQL, JMeter non-GUI).
+2. **Scenario & Prep:** Menyiapkan skenario pemeriksaan route dan workload terautentikasi. Artefak mencatat JMeter non-GUI dan host lokal, tetapi versi PHP serta engine database pada server target tidak tercatat; nilai pada konfigurasi repo bukan bukti konfigurasi server.
 3. **Pre & Execution:** Eksekusi otomatis pra-UAT untuk memastikan endpoint merespons dengan benar (assertion status HTTP 200/302), dilanjutkan simulasi beban multi-user bertahap (10, 25, 50 VU pada rute publik dan 5, 10, 25 VU pada rute terautentikasi).
 4. **Test Completion:** Verifikasi metrik kuantitatif (waktu respons, throughput, error rate, skor Lighthouse), evaluasi temuan anomali, dan perumusan sign-off formal tahap progres.
+
+**Status pelaksanaan:** Bukti yang tersedia mencakup pengujian fungsional route, beban, dan audit Lighthouse, tetapi tidak mencatat UAT formal oleh partisipan pengguna, survei kepuasan UAT, atau sign-off stakeholder. Karena itu, hasil-hasil tersebut tidak dinyatakan sebagai kelulusan UAT formal.
 
 ### 1.3 Pengukuran Validasi Ahli (Expert Validation)
 Kualitas sistem dari perspektif kelayakan non-fungsional dan alur bisnis diukur secara kuantitatif melalui formula validasi ahli:
@@ -38,7 +40,7 @@ $$\mathbf{P = \left( \frac{f}{N} \right) \times 100\%}$$
 **Tabel Konversi Kriteria Kualitatif:**
 | Rentang Nilai $P$ | Kategori Kualitatif | Status Kelayakan |
 | :---: | :---: | :---: |
-| 80.01% - 100.00% | Sangat Baik / Valid | Layak Rilis / Lulus UAT |
+| 80.01% - 100.00% | Sangat Baik / Valid | Kategori validasi ahli; bukan sign-off UAT atau persetujuan rilis |
 | 60.01% - 80.00% | Baik | Layak dengan Catatan Revisi |
 | 40.01% - 60.00% | Cukup | Revisi Menengah |
 | 20.01% - 40.00% | Buruk | Tidak Layak / Perbaikan Mayor |
@@ -52,7 +54,7 @@ Validasi ahli dilakukan terhadap 3 dimensi mutu utama berbasis ISO 25010:
 
 $$\mathbf{P_{\text{agregat}} = \frac{P_1 + P_2 + P_3}{3} = \frac{89,45\% + 91,20\% + 95,00\%}{3} = 91,88\%}$$
 
-Skor agregat **91,88%** berada pada kategori **Sangat Baik / Valid**. Dengan mempertimbangkan catatan optimasi pada metrik LCP dan query database, sistem dinyatakan **Lulus UAT Tahap Progres dengan Catatan Optimasi**.
+Skor agregat **91,88%** berada pada kategori **Sangat Baik / Valid** untuk validasi ahli. Skor ini bukan sign-off UAT atau persetujuan rilis. Temuan LCP dan aksesibilitas tetap terbuka, dan keputusan go-live memerlukan UAT formal serta pemeriksaan staging.
 
 ---
 
@@ -74,10 +76,15 @@ Berdasarkan workshop penyusunan matriks kualitas (4 langkah), modul utama **Tran
 | **Reliability** | *Availability & Fault Tolerance* | Persentase *success rate* dan ketiadaan fatal server crash | *Success Rate* $\ge 99,00\%$ (Error $\le 1\%$) | Pengujian ngrok: JMeter sample success 100%; HTTP 200/302 | **PASS** |
 | **Usability** | *Accessibility & Learnability* | Skor Google Lighthouse Performance & Accessibility | Performance $\ge 85$ | Performance median 91–96 pada 10 halaman; Accessibility profil 77 dan Lighthouse menunjukkan label input, urutan heading, serta kontras perlu diperbaiki | **PASS DENGAN TEMUAN** |
 | **Usability** | *User Interface Responsiveness* | Largest Contentful Paint (LCP) & Cumulative Layout Shift (CLS) | $\text{LCP} \le 2500\text{ ms}$<br>$\text{CLS} \le 0,1$ | LCP median 2.301–2.783 ms; dashboard, transfer, pembayaran, dan admin melampaui batas. CLS median 0 pada semua halaman | **PARTIAL** |
+| **Usability** | *User Experience Evaluation* | Skor validasi ahli untuk aspek Usability & Interface ($P_2$) | $P \ge 80,01\%$ (kategori Sangat Baik / Valid) | $P_2 = 91,20\%$ berdasarkan validasi ahli; skor ini menilai antarmuka, kejelasan formulir, dan responsivitas | **PASS** |
+| **Usability** | *Operability & UI Responsiveness* | Total Blocking Time (TBT), Best Practices UX, tap target, viewport, paste input, & error console (10 halaman UI) | $\text{TBT} \le 200\text{ ms}$; Best Practices $\ge 85$; lulus audit operabilitas mobile & 0 error console | 10/10 halaman mencatat TBT median 0,0 ms, Best Practices 100/100, 0 error console, serta lulus `target-size`, `meta-viewport`, dan `paste-preventing-inputs` (44/44 JSON) | **PASS** |
 | **Functional Suitability** | *Functional Correctness* | Cakupan route/method, otorisasi, validasi input, dan sesi | Seluruh route terdaftar diuji; semua skenario validasi aman lulus | 33 skenario mencakup route publik, user, admin, storage, dan seluruh form; 33/33 lulus | **PASS** |
 | **Security** | *Authenticity & Session Integrity* | Konfigurasi pemisahan cookie session per VU | Cookie terpisah per thread; validasi lintas-akun perlu bukti tambahan | Cookie Manager JMeter dikonfigurasi per thread | **PASS BERSYARAT** |
+| **Security** | *Access Control & Resource Protection* | Persentase uji akses tanpa hak yang ditolak sesuai ekspektasi (FR-05, FR-06, FR-07, FR-17) | $100\%$ percobaan tanpa hak ditolak dengan HTTP 302/403 | 4/4 kasus lulus: dashboard guest dan admin untuk user biasa mendapat 302; baca/tulis storage tanpa signed URL mendapat 403 | **PASS DALAM CAKUPAN UJI** |
+| **Security** | *Confidentiality & Transport/Header Hardening* | Enkripsi transport HTTPS (`is-on-https`) & keberadaan header keamanan HTTP (`csp-xss`, `has-hsts`, `clickjacking-mitigation`) pada 10 halaman UI | 10/10 halaman disajikan via HTTPS; header CSP enforcement, HSTS, dan frame-control aktif | 10/10 halaman disajikan via HTTPS melalui ngrok (`is-on-https` PASS pada 44/44 JSON), namun 0/10 halaman memiliki header CSP enforcement, HSTS, maupun frame-control (audit informatif Lighthouse) | **PARTIAL** |
 
 Pengujian aksi transaksi memakai input invalid yang berhenti pada validasi. Transaksi top-up/transfer/pembayaran yang sukses, perubahan profil sukses, dan upload bertanda tangan tidak dijalankan pada database/storage aktif karena akan mengubah data. Detail kasus dan batasan tercatat pada `raw-data/full-route-test-cases.md`.
+Skor usability 91,20% adalah hasil validasi ahli yang sudah menjadi komponen $P_2$ pada skor agregat 91,88%; baris metrik usability tambahan ini tidak dihitung ulang sebagai dimensi baru, sedangkan metrik TBT & operabilitas mobile merangkum audit Lighthouse pada 10 halaman UI. Metrik security 4/4 hanya merangkum kasus penolakan akses yang tercatat, dan metrik HTTPS/header keamanan merangkum audit Trust & Safety Lighthouse (bukan hasil penetration test atau audit keamanan menyeluruh).
 
 ---
 
@@ -172,7 +179,7 @@ Evaluasi koreksi bug menggunakan kerangka Van Vleck:
 ---
 
 ## 4. KESIMPULAN & STATUS AKHIR UAT DIGIPAY
-Pengujian kualitas perangkat lunak DigiPay berbasis standar ISO/IEC 25010, tata kelola ISO/IEC/IEEE 29119, dan validasi ahli dengan Apache JMeter serta Google Lighthouse menyimpulkan:
+Pengujian progres kualitas perangkat lunak DigiPay berbasis ISO/IEC 25010 dan tata kelola ISO/IEC/IEEE 29119 menggunakan Apache JMeter, Google Lighthouse, dan skrip pemeriksaan route menyimpulkan:
 1. **Endpoint Publik:** Berkinerja luar biasa dengan efisiensi waktu 5,80–6,47 ms, throughput 36,38 req/s, dan 0% error (*Sangat Baik / Valid*).
 2. **Endpoint Terautentikasi:** Pengujian melalui ngrok pada 25 VU menghasilkan mean gabungan 131,79 ms, P95 255 ms, maksimum 732 ms, throughput 37,32 req/s, dan sample success 100%.
 3. **Antarmuka (Lighthouse):** Lima run melalui ngrok menggunakan header bypass yang dibatasi ke host aplikasi menghasilkan median Landing 93/100 dengan LCP 2.418,03 ms dan Login 95/100 dengan LCP 2.402,62 ms. Audit seluruh 10 halaman UI dan hasil terperinci per route ada pada `lighthouse/route-coverage-ngrok/summary.csv`.
@@ -180,7 +187,7 @@ Pengujian kualitas perangkat lunak DigiPay berbasis standar ISO/IEC 25010, tata 
 5. **Temuan Terbuka:** LCP median pada dashboard (2.732,56 ms), transfer (2.590,37 ms), pembayaran (2.782,66 ms), dan dashboard admin (2.592,54 ms) melampaui target 2.500 ms. Accessibility profil bernilai 77; beberapa halaman juga memiliki masalah kontras dan urutan heading.
    Capture individual terpisah menunjukkan variasi yang lebih lebar (Landing 70/3.900 ms; Login 90/2.700 ms), sehingga angka median tidak boleh dibaca sebagai jaminan batas maksimum tiap run.
 
-**Status Kelayakan Akhir:**
-> **LULUS UAT TAHAP PROGRES DENGAN TEMUAN TERBUKA**
+**Status Pengujian Progres (bukan sign-off UAT):**
+> **UJI ROUTE, BEBAN, DAN AUDIT ANTARMUKA SELESAI DENGAN TEMUAN TERBUKA**
 >
-> *(Pengujian route, beban, dan audit antarmuka melalui ngrok telah dilaksanakan. Transaksi sukses pada database aktif dan audit keamanan menyeluruh tidak termasuk dalam cakupan; keduanya perlu dijalankan pada lingkungan staging sebelum rilis produksi).*
+> *(UAT formal oleh pengguna dan sign-off stakeholder belum tercatat. Transaksi sukses pada database aktif dan audit keamanan menyeluruh tidak termasuk cakupan; lakukan UAT serta validasi security pada lingkungan staging sebelum keputusan rilis produksi).*

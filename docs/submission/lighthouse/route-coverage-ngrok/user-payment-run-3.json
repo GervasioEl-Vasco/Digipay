@@ -4486,7 +4486,7 @@
     "blockedUrlPatterns": null,
     "additionalTraceCategories": null,
     "extraHeaders": {
-      "Cookie": "digipay-session=eyJpdiI6ImRHMkQ1QW93WlVsUTRuK3F6SlBRTWc9PSIsInZhbHVlIjoiVEtQUHdxK0o2SzBQT2I4Q1VCTWMrb1hKTXVmQXpyeGpXc0ZwU3JBTkJRZExzVlBIVS9DQmoyc3dvbEpueENQOCtOZ2NyV0dLSURUQmNKMlhKNjkycC9EbkFNTTBtTjNUUm90RFVUMHczSGp1TEFsNXVMYXJGRmNFL1hSeDFNS1IiLCJtYWMiOiIzYTBmNDIwMzhhMGU4MTkwZDAzNDE4N2I2ZjI5ZTM5ZGNkY2U4OTNkN2JiNTFmZTc4ZDVjYWY1YWYxODZlNzRhIiwidGFnIjoiIn0%3D"
+      "Cookie": "[REDACTED]"
     },
     "precomputedLanternData": null,
     "onlyAudits": null,
