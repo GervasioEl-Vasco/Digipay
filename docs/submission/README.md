@@ -21,7 +21,6 @@ Arsip ini berisi seluruh berkas pengujian kualitas perangkat lunak DigiPay berba
 | **Draft Jurnal JUTIF** | `pdf/Draft-Jurnal-JUTIF-Kelompok 5.pdf` | Draft publikasi ilmiah format JUTIF 2 kolom standar IEEE/ISO |
 | **Laporan Hasil Pengolahan Data** | `pdf/Laporan-Pengolahan-Data.pdf` | Laporan grafik, tabel, dan analisis komparatif performa |
 | **Workbook Pengolahan (Excel)** | `pengolahan-data-digipay.xlsx` | Sheet rekap metrik JMeter, Lighthouse, dan statistik per endpoint |
-| **Naskah Presentasi** | [`NASKAH-PRESENTASI.md`](NASKAH-PRESENTASI.md) | Naskah presentasi 7–9 menit, dilengkapi arahan slide dan jawaban singkat untuk pertanyaan umum |
 | **Artefak JMeter** | `jmeter/` | Folder khusus berisi plans, skrip analisis, hasil, report HTML, log, dan screenshot JMeter; ringkasan ada di `jmeter/RESULTS.md` |
 | **Test Plan JMeter (JMX)** | `jmeter/plans/` | Workload GET publik dan authenticated yang aman dibaca |
 | **Hasil JMeter publik** | `jmeter/results/public/` | Hasil historis skenario GET publik; data lama ditandai `historical/` |
@@ -31,10 +30,14 @@ Arsip ini berisi seluruh berkas pengujian kualitas perangkat lunak DigiPay berba
 | **Bypass Ngrok untuk Audit Browser** | `lighthouse/tools/ngrok-header-extension/` | Header hanya ditambahkan pada request ke host ngrok; tidak mengganggu request aset pihak ketiga |
 | **Raw Data Google Lighthouse** | `lighthouse/ngrok/`<br>`lighthouse/route-coverage-ngrok/` | Lima audit landing/login dan audit sepuluh halaman, termasuk summary CSV |
 | **Cakupan Semua Route** | `raw-data/full-route-test-cases.md`<br>`raw-data/functional-route-smoke.sh`<br>`raw-data/functional-route-smoke-ngrok.csv` | 33 skenario untuk route publik, user, admin, storage, validasi form, dan sesi |
+| **Rencana Uji Lanjutan Security & Usability** | `Rencana-Uji-Lanjutan-Security-Usability.md`<br>`security-execution-log-template.csv`<br>`usability-observation-log-template.csv`<br>`usability-questionnaire-template.csv` | Protokol staging, matriks kasus, formulir observasi dan kuesioner kosong; belum dieksekusi dan bukan hasil uji baru |
 | **Screenshot Semua Halaman UI** | `lighthouse/evidence/page-screenshots/` | 10 screenshot halaman DigiPay yang diaudit |
 | **Screenshot hasil Lighthouse per halaman** | `lighthouse/evidence/report-screenshots/` | 10 screenshot report Lighthouse, masing-masing dipasangkan ke route UI; run representatif dipilih dari JSON mentah |
+| **Bukti visual OBS-02 (Trust & Safety)** | `lighthouse/evidence/trust-safety-captures/` | Capture seksi Trust & Safety report Lighthouse Landing/Login: temuan CSP, HSTS, frame-control (juga COOP & Trusted Types) yang informatif/unscored |
+| **Capture single-run Landing/Login** | `lighthouse/evidence/single-run-captures/` | Report HTML/PNG capture individual (variasi antar-run, OBS-01) |
+| **Grafik report HTML JMeter run ngrok** | `jmeter/evidence/screenshots/ngrok-charts/`<br>`jmeter/evidence/screenshots/ngrok-report-pages/` | Enam grafik report HTML (persentil, overview, over-time, thread, hits/s, transactions/s) dan capture halaman penuhnya |
 | **Log Eksekusi Pengujian** | `ngrok-test-execution-log.txt` | Perintah, konfigurasi, dan hasil tools |
-| **Paket Lampiran Pengujian** | `DigiPay-Paket-Pengujian-Kualitas.zip` | Arsip laporan, testcase, screenshot, log, raw data, dan skrip; tanpa kredensial akun |
+| **Paket Lampiran Pengujian** | [`../Data_Ukpl.zip`](../Data_Ukpl.zip) | Arsip seluruh berkas submission ini (laporan, testcase, screenshot, log, raw data, skrip); tanpa kredensial akun |
 | **Jurnal Referensi** | `references/` | 3 berkas PDF jurnal terakreditasi |
 
 ---
@@ -47,14 +50,14 @@ Artefak berikut menyertai hasil uji agar skenario dapat ditelusuri dan bukti has
 - **Test plan (`.jmx`):** [`jmeter/plans/`](jmeter/plans/) berisi workload GET publik dan authenticated melalui ngrok.
 - **Hasil mentah:** [`jmeter/results/`](jmeter/results/) berisi JTL untuk run ngrok dan CSV hasil skenario historis; hasil historis dipisahkan dalam folder `historical/`.
 - **Report HTML:** [`jmeter/reports/`](jmeter/reports/) berisi dashboard hasil run authenticated.
-- **Screenshot:** [`jmeter/evidence/screenshots/`](jmeter/evidence/screenshots/) berisi bukti hasil tiap skenario dan statistik sampler per route.
+- **Screenshot:** [`jmeter/evidence/screenshots/`](jmeter/evidence/screenshots/) berisi bukti hasil tiap skenario dan statistik sampler per route; [`jmeter/evidence/screenshots/ngrok-charts/`](jmeter/evidence/screenshots/ngrok-charts/) berisi enam grafik report HTML run ngrok, dan [`jmeter/evidence/screenshots/ngrok-report-pages/`](jmeter/evidence/screenshots/ngrok-report-pages/) berisi capture halaman penuh report HTML.
 - **Skrip analisis:** [`jmeter/scripts/`](jmeter/scripts/) berisi skrip untuk mengolah CSV hasil JMeter.
 - **Ringkasan dan cara reproduksi:** [`jmeter/RESULTS.md`](jmeter/RESULTS.md) mencatat konfigurasi, metrik, lokasi bukti, dan perintah untuk menjalankan kembali test plan.
 
 ### Lighthouse
 - **Hasil mentah dan rekap:** [`lighthouse/route-coverage-ngrok/`](lighthouse/route-coverage-ngrok/) berisi JSON audit dan summary CSV untuk sepuluh halaman; [`lighthouse/ngrok/`](lighthouse/ngrok/) berisi run berulang landing dan login.
 - **Bukti visual:** [`lighthouse/evidence/page-screenshots/`](lighthouse/evidence/page-screenshots/) berisi tangkapan halaman aplikasi, sedangkan [`lighthouse/evidence/report-screenshots/`](lighthouse/evidence/report-screenshots/) berisi screenshot report Lighthouse.
-- **Capture tambahan:** [`lighthouse/evidence/single-run-captures/`](lighthouse/evidence/single-run-captures/) menyimpan report HTML/PNG dari capture individual.
+- **Capture tambahan:** [`lighthouse/evidence/single-run-captures/`](lighthouse/evidence/single-run-captures/) menyimpan report HTML/PNG dari capture individual; [`lighthouse/evidence/trust-safety-captures/`](lighthouse/evidence/trust-safety-captures/) menyimpan bukti visual OBS-02 (seksi Trust & Safety Landing/Login).
 - **Tool bantu ngrok:** [`lighthouse/tools/ngrok-header-extension/`](lighthouse/tools/ngrok-header-extension/) berisi ekstensi yang membatasi header bypass peringatan ngrok ke host aplikasi.
 - **Dokumentasi artefak:** [`lighthouse/README.md`](lighthouse/README.md) menjelaskan isi folder dan temuan audit.
 

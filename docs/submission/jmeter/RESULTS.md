@@ -9,6 +9,9 @@
 - Raw JTL and summary: [`results/authenticated/ngrok/`](./results/authenticated/ngrok/)
 - HTML report: [`reports/ngrok-authenticated-25vu-90s/`](./reports/ngrok-authenticated-25vu-90s/)
 - Screenshots: [`evidence/screenshots/`](./evidence/screenshots/)
+  - `evidence/screenshots/` (root) — dashboard run ngrok, statistik sampler per rute, dan skenario publik historis
+  - [`evidence/screenshots/ngrok-charts/`](./evidence/screenshots/ngrok-charts/) — enam grafik report HTML run ngrok (persentil, overview, over-time, active threads, hits/sec, transactions/sec)
+  - [`evidence/screenshots/ngrok-report-pages/`](./evidence/screenshots/ngrok-report-pages/) — capture halaman penuh Response Times / Over Time / Throughput dari report HTML
 
 The workload checks login and the authenticated GET pages for dashboard, history, payment, profile, top-up, and transfer. It does not submit balance-changing transactions or update profile data.
 

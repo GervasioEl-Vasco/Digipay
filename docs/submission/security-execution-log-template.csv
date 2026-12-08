@@ -1,0 +1,12 @@
+case_id,environment,app_version,tester_code,execution_date,precondition,expected_result,actual_result,status,evidence_reference,defect_id,notes
+SEC-01,,,,,Guest session,Protected user dashboard redirects or denies access,,NOT RUN,,,
+SEC-02,,,,,Guest session,Admin page redirects or denies access without exposing admin data,,NOT RUN,,,
+SEC-03,,,,,User A session,Admin page denies access to non-admin,,NOT RUN,,,
+SEC-04,,,,,User A fixture,Only User A fixture data is visible,,NOT RUN,,,
+SEC-05,,,,,Owner-approved User A and User B fixtures,User A cannot view User B resource,,NOT RUN,,,
+SEC-06,,,,,User A logged out,Protected page denies access after logout,,NOT RUN,,,
+SEC-07,,,,,Separate User A and User B sessions,Each session displays only its own fixture,,NOT RUN,,,
+SEC-08,,,,,Owner-provided storage fixture,Unsigned storage access is denied and no object is created,,NOT RUN,,,
+SEC-09,,,,,Approved HTTPS staging URL,HTTPS and approved security headers are verified,,NOT RUN,,,
+SEC-10,,,,,Separate User A and User B browser contexts,Logging out A does not alter B session,,NOT RUN,,,
+SEC-11,,,,,Owner-approved resettable form fixture,Invalid CSRF/session case is rejected with no unintended data change,,NOT RUN,,,

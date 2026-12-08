@@ -1,0 +1,13 @@
+participant_code,task_id,device_browser,task_start,task_end,success,errors_or_dead_ends,moderator_help,participant_comment,evidence_reference,consent_confirmed,notes
+P01,UX-01,,,,,,,,,,
+P01,UX-02,,,,,,,,,,
+P01,UX-03,,,,,,,,,,
+P01,UX-04,,,,,,,,,,
+P01,UX-05,,,,,,,,,,
+P01,UX-06,,,,,,,,,,
+P02,UX-01,,,,,,,,,,
+P02,UX-02,,,,,,,,,,
+P02,UX-03,,,,,,,,,,
+P02,UX-04,,,,,,,,,,
+P02,UX-05,,,,,,,,,,
+P02,UX-06,,,,,,,,,,
